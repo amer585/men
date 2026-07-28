@@ -1,37 +1,40 @@
 import React, { useEffect, useState } from 'react';
 import {
+  getTeacherDashboardStats,
   getTeacherProfile,
-  getTeacherStudents,
-  linkStudent,
-  unlinkStudent,
   updateTeacherProfile,
   type TeacherAccount,
-  type LinkedStudent,
+  type TeacherDashboardStats,
 } from '../apiService';
-import { gradeLabel } from '../schoolData';
 import { Logo } from './Logo';
+import { TeacherStudentManager } from './TeacherStudentManager';
 
 interface Props {
   account: TeacherAccount;
   onLogout: () => void;
 }
 
+/**
+ * TEACHER DASHBOARD (v6)
+ *
+ * Identity comes from the TEACHER database (teacher_accounts). Everything about
+ * students — search, import, add, edit, grades, attendance — is delegated to
+ * <TeacherStudentManager />, which talks to backend endpoints that read and
+ * write the STUDENT database exclusively. The browser only ever holds a JWT.
+ */
 export function TeacherDashboard({ account: initial, onLogout }: Props) {
   const [account, setAccount] = useState<TeacherAccount>(initial);
-  const [students, setStudents] = useState<LinkedStudent[]>([]);
+  const [stats, setStats] = useState<TeacherDashboardStats | null>(null);
+  const [rosterCount, setRosterCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const [newSsn, setNewSsn] = useState('');
-  const [linkBusy, setLinkBusy] = useState(false);
-  const [linkMsg, setLinkMsg] = useState<string | null>(null);
-  const [unlinkingId, setUnlinkingId] = useState<string | null>(null);
 
   const [editing, setEditing] = useState(false);
   const [eName, setEName] = useState(initial.name);
   const [ePhone, setEPhone] = useState(initial.phone ?? '');
   const [eSubject, setESubject] = useState(initial.subject ?? '');
   const [saveBusy, setSaveBusy] = useState(false);
+  const [saveMsg, setSaveMsg] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,13 +42,13 @@ export function TeacherDashboard({ account: initial, onLogout }: Props) {
       setLoading(true);
       setError(null);
       try {
-        const [profile, roster] = await Promise.all([
-          getTeacherProfile().catch(() => account),
-          getTeacherStudents().catch(() => ({ teacher_id: '', students: [] })),
+        const [profile, dash] = await Promise.all([
+          getTeacherProfile().catch(() => initial),
+          getTeacherDashboardStats().catch(() => null),
         ]);
         if (!cancelled) {
           setAccount(profile);
-          setStudents(roster.students);
+          setStats(dash);
         }
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : 'فشل تحميل البيانات');
@@ -59,45 +62,10 @@ export function TeacherDashboard({ account: initial, onLogout }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function link(e: React.FormEvent) {
-    e.preventDefault();
-    setLinkMsg(null);
-    if (!/^\d{14}$/.test(newSsn)) {
-      setLinkMsg('رقم الطالب يجب أن يكون 14 رقمًا.');
-      return;
-    }
-    setLinkBusy(true);
-    try {
-      await linkStudent(newSsn);
-      setNewSsn('');
-      const roster = await getTeacherStudents();
-      setStudents(roster.students);
-      setLinkMsg('تم ربط الطالب بنجاح ✅');
-    } catch (err) {
-      setLinkMsg(err instanceof Error ? err.message : 'تعذّر ربط الطالب.');
-    } finally {
-      setLinkBusy(false);
-    }
-  }
-
-  async function unlink(s: LinkedStudent) {
-    setLinkMsg(null);
-    setUnlinkingId(s.student_id);
-    try {
-      await unlinkStudent(s.student_id);
-      // Optimistic local removal — the backend already busted the roster cache.
-      setStudents((prev) => prev.filter((x) => x.student_id !== s.student_id));
-      setLinkMsg('تم إلغاء ربط الطالب.');
-    } catch (err) {
-      setLinkMsg(err instanceof Error ? err.message : 'تعذّر إلغاء الربط.');
-    } finally {
-      setUnlinkingId(null);
-    }
-  }
-
   async function saveProfile(e: React.FormEvent) {
     e.preventDefault();
     setSaveBusy(true);
+    setSaveMsg(null);
     try {
       const { account: updated } = await updateTeacherProfile({
         name: eName.trim(),
@@ -106,12 +74,15 @@ export function TeacherDashboard({ account: initial, onLogout }: Props) {
       });
       setAccount(updated);
       setEditing(false);
+      setSaveMsg('تم حفظ بيانات حسابك في قاعدة بيانات المعلّمين ✅');
     } catch (err) {
-      setLinkMsg(err instanceof Error ? err.message : 'تعذّر حفظ التعديلات.');
+      setSaveMsg(err instanceof Error ? err.message : 'تعذّر حفظ التعديلات.');
     } finally {
       setSaveBusy(false);
     }
   }
+
+  const totalStudents = rosterCount ?? stats?.totals.students ?? 0;
 
   return (
     <div className="animate-rise space-y-5">
@@ -121,7 +92,10 @@ export function TeacherDashboard({ account: initial, onLogout }: Props) {
         <div className="absolute -left-12 -bottom-20 h-56 w-56 rounded-full bg-gold-500/[0.05] blur-2xl" />
         <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:text-right">
           <div className="relative shrink-0">
-            <div className="animate-breathe absolute inset-0 -m-2 rounded-2xl blur-md" style={{ background: 'radial-gradient(circle, rgba(201,169,106,0.25), transparent 70%)' }} />
+            <div
+              className="animate-breathe absolute inset-0 -m-2 rounded-2xl blur-md"
+              style={{ background: 'radial-gradient(circle, rgba(201,169,106,0.25), transparent 70%)' }}
+            />
             <Logo size={72} glow className="relative rounded-2xl border border-gold-500/20 bg-ink-900/50 p-2.5" />
           </div>
           <div className="flex-1">
@@ -174,98 +148,112 @@ export function TeacherDashboard({ account: initial, onLogout }: Props) {
       )}
 
       {!loading && (
-        <div className="grid gap-5 md:grid-cols-2">
-          {/* Link a student */}
-          <section className="rounded-3xl border border-gold-500/10 bg-white/[0.02] p-6">
-            <h2 className="mb-1 text-lg font-bold text-white">ربط طالب</h2>
-            <p className="mb-4 text-sm text-slate-400">أضف طالبًا إلى قائمتك برقمه (14 رقمًا).</p>
-            <form onSubmit={link} className="space-y-3">
-              <input
-                value={newSsn}
-                onChange={(e) => setNewSsn(e.target.value.replace(/\D/g, '').slice(0, 14))}
-                inputMode="numeric"
-                dir="ltr"
-                placeholder="00000000000000"
-                className="w-full rounded-xl border border-gold-500/10 bg-ink-900/60 px-4 py-3 text-center font-mono tracking-widest text-white placeholder:text-slate-600 focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              />
-              <button type="submit" disabled={linkBusy} className="btn-gold w-full rounded-xl py-3 text-sm font-bold disabled:opacity-50">
-                {linkBusy ? 'جارٍ الربط…' : 'ربط الطالب'}
-              </button>
-            </form>
-            {linkMsg && <p className="mt-3 text-xs text-slate-400">{linkMsg}</p>}
-          </section>
+        <>
+          {/* Stat tiles */}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <StatTile label="طلابي" value={totalStudents} hint="مستوردون من قاعدة بيانات الطلاب" />
+            <StatTile label="الفصول" value={stats?.totals.classes ?? 0} hint="فصل / صف مختلف" />
+            <StatTile label="المدارس" value={stats?.totals.schools ?? 0} hint="مدارس ضمن قائمتك" />
+            <StatTile
+              label="الصفوف"
+              value={stats?.totals.grades.length ?? 0}
+              hint={stats?.totals.grades.length ? stats.totals.grades.join(' · ') : 'لا يوجد'}
+            />
+          </div>
 
-          {/* Edit profile */}
+          {/* Student management — everything reads/writes the STUDENT database */}
+          <TeacherStudentManager onRosterChange={setRosterCount} />
+
+          {/* Account (teacher database) */}
           <section className="rounded-3xl border border-gold-500/10 bg-white/[0.02] p-6">
-            <h2 className="mb-1 text-lg font-bold text-white">الملف الشخصي</h2>
-            <p className="mb-4 text-sm text-slate-400">عدّل بياناتك (البريد لا يمكن تغييره).</p>
+            <h2 className="mb-1 text-lg font-bold text-white">حسابي</h2>
+            <p className="mb-4 text-xs leading-relaxed text-slate-500">
+              هذه البيانات فقط محفوظة في <span className="text-gold-500/80">قاعدة بيانات المعلّمين</span> — الاسم
+              والبريد والهاتف والمادة. البريد الإلكتروني لا يمكن تغييره.
+            </p>
             {!editing ? (
-              <dl className="space-y-2 text-sm">
-                <div className="flex justify-between"><dt className="text-slate-400">الاسم</dt><dd className="text-slate-200">{account.name}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-400">الهاتف</dt><dd className="text-slate-200" dir="ltr">{account.phone || '—'}</dd></div>
-                <div className="flex justify-between"><dt className="text-slate-400">المادة</dt><dd className="text-slate-200">{account.subject || '—'}</dd></div>
-                <button onClick={() => setEditing(true)} className="mt-2 w-full rounded-xl border border-gold-500/20 bg-gold-500/5 px-4 py-2.5 text-sm font-semibold text-gold-400 hover:bg-gold-500/10">
-                  تعديل البيانات
+              <div className="space-y-2 text-sm">
+                <Row label="الاسم" value={account.name} />
+                <Row label="البريد" value={account.email} ltr />
+                <Row label="الهاتف" value={account.phone || '—'} ltr />
+                <Row label="المادة" value={account.subject || '—'} />
+                <button
+                  onClick={() => setEditing(true)}
+                  className="mt-2 w-full rounded-xl border border-gold-500/20 bg-gold-500/5 px-4 py-2.5 text-sm font-semibold text-gold-400 hover:bg-gold-500/10"
+                >
+                  تعديل بيانات الحساب
                 </button>
-              </dl>
+              </div>
             ) : (
-              <form onSubmit={saveProfile} className="space-y-3">
-                <input value={eName} onChange={(e) => setEName(e.target.value)} dir="rtl" placeholder="الاسم" className="w-full rounded-xl border border-gold-500/10 bg-ink-900/60 px-4 py-2.5 text-white focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-500/15" />
-                <input value={ePhone} onChange={(e) => setEPhone(e.target.value.replace(/\D/g, '').slice(0, 15))} dir="ltr" placeholder="الهاتف" className="w-full rounded-xl border border-gold-500/10 bg-ink-900/60 px-4 py-2.5 text-white focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-500/15" />
-                <input value={eSubject} onChange={(e) => setESubject(e.target.value)} dir="rtl" placeholder="المادة" className="w-full rounded-xl border border-gold-500/10 bg-ink-900/60 px-4 py-2.5 text-white focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-500/15" />
-                <div className="flex gap-2">
-                  <button type="submit" disabled={saveBusy} className="btn-gold flex-1 rounded-xl py-2.5 text-sm font-bold disabled:opacity-50">{saveBusy ? 'جارٍ الحفظ…' : 'حفظ'}</button>
-                  <button type="button" onClick={() => setEditing(false)} className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5">إلغاء</button>
+              <form onSubmit={saveProfile} className="grid gap-2.5 md:grid-cols-3">
+                <input
+                  value={eName}
+                  onChange={(e) => setEName(e.target.value)}
+                  dir="rtl"
+                  placeholder="الاسم"
+                  className="w-full rounded-xl border border-gold-500/10 bg-ink-900/60 px-4 py-2.5 text-sm text-white focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
+                />
+                <input
+                  value={ePhone}
+                  onChange={(e) => setEPhone(e.target.value.replace(/\D/g, '').slice(0, 15))}
+                  dir="ltr"
+                  placeholder="الهاتف"
+                  className="w-full rounded-xl border border-gold-500/10 bg-ink-900/60 px-4 py-2.5 text-sm text-white focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
+                />
+                <input
+                  value={eSubject}
+                  onChange={(e) => setESubject(e.target.value)}
+                  dir="rtl"
+                  placeholder="المادة"
+                  className="w-full rounded-xl border border-gold-500/10 bg-ink-900/60 px-4 py-2.5 text-sm text-white focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
+                />
+                <div className="flex gap-2 md:col-span-3">
+                  <button type="submit" disabled={saveBusy} className="btn-gold flex-1 rounded-xl py-2.5 text-sm font-bold disabled:opacity-50">
+                    {saveBusy ? 'جارٍ الحفظ…' : 'حفظ'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditing(false)}
+                    className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-slate-300 hover:bg-white/5"
+                  >
+                    إلغاء
+                  </button>
                 </div>
               </form>
             )}
+            {saveMsg && <p className="mt-3 text-xs text-slate-400">{saveMsg}</p>}
           </section>
-        </div>
-      )}
 
-      {/* Linked students */}
-      {!loading && (
-        <section className="rounded-3xl border border-gold-500/10 bg-white/[0.02] p-6">
-          <h2 className="mb-4 text-lg font-bold text-white">طلابي ({students.length})</h2>
-          {students.length === 0 ? (
-            <p className="text-sm text-slate-400">لم تقم بربط أي طالب بعد.</p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-right text-sm">
-                <thead>
-                  <tr className="text-slate-400">
-                    <th className="pb-2 pr-2 font-medium">الاسم</th>
-                    <th className="pb-2 font-medium">الصف</th>
-                    <th className="pb-2 font-medium">الفصل</th>
-                    <th className="pb-2 font-medium">المدرسة</th>
-                    <th className="pb-2 pl-2 font-medium"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {students.map((s) => (
-                    <tr key={s.student_id} className="border-t border-white/5">
-                      <td className="py-2.5 pr-2 text-slate-200">{s.student_name_ar || '—'}</td>
-                      <td className="py-2.5 text-slate-300">{gradeLabel(s.grade_level)}</td>
-                      <td className="py-2.5 text-slate-300">{s.class_name || '—'}</td>
-                      <td className="py-2.5 text-slate-300">{s.school_name || '—'}</td>
-                      <td className="py-2.5 pl-2 text-left">
-                        <button
-                          onClick={() => unlink(s)}
-                          disabled={unlinkingId === s.student_id}
-                          title="إلغاء الربط (يبقى الطالب محفوظًا في قاعدة بيانات الطلاب)"
-                          className="rounded-lg border border-rose-400/15 bg-rose-500/5 px-3 py-1.5 text-xs font-semibold text-rose-300/90 transition hover:bg-rose-500/15 disabled:opacity-50"
-                        >
-                          {unlinkingId === s.student_id ? 'جارٍ الإلغاء…' : 'إلغاء الربط'}
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          {/* Architecture footnote — makes the two-database split explicit */}
+          {stats && (
+            <p className="px-2 text-center text-[11px] leading-relaxed text-slate-600">
+              الهوية: {stats.architecture.identity_source} · بيانات الطلاب: {stats.architecture.student_source} ·
+              التخزين المؤقت: {stats.architecture.cache}
+            </p>
           )}
-        </section>
+        </>
       )}
+    </div>
+  );
+}
+
+function StatTile({ label, value, hint }: { label: string; value: number; hint: string }) {
+  return (
+    <div className="rounded-2xl border border-gold-500/10 bg-white/[0.02] px-4 py-4">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-500/70">{label}</p>
+      <p className="mt-1 text-2xl font-black text-white">{value}</p>
+      <p className="mt-0.5 truncate text-[10px] text-slate-500">{hint}</p>
+    </div>
+  );
+}
+
+function Row({ label, value, ltr }: { label: string; value: string; ltr?: boolean }) {
+  return (
+    <div className="flex justify-between gap-3 border-b border-white/5 pb-2">
+      <dt className="text-slate-400">{label}</dt>
+      <dd className="truncate text-slate-200" dir={ltr ? 'ltr' : 'rtl'}>
+        {value}
+      </dd>
     </div>
   );
 }

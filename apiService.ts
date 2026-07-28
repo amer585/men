@@ -427,3 +427,183 @@ export async function unlinkStudent(student_id: string): Promise<{ message: stri
   // in the student DB. The backend busts the cached roster on this write.
   return request(`teacher/students/${encodeURIComponent(student_id)}`, { method: 'DELETE', auth: 'teacher' });
 }
+
+// ════════════════════════════════════════════════════════════════════════
+// TEACHER ⇄ STUDENT BRIDGE (v6)
+// ════════════════════════════════════════════════════════════════════════
+//
+// ARCHITECTURE the client must respect:
+//   • The TEACHER database stores the teacher's identity and a pointer list
+//     of student ids — nothing else.
+//   • Every student fact lives in the STUDENT database. A teacher never
+//     "owns" student data; the backend IMPORTS it cross-database, CACHES it,
+//     and authorizes each access against the relation table.
+//   • Whether the teacher ADDS a new student or IMPORTS an existing one, the
+//     row is written to the STUDENT database by the backend.
+//   • The browser holds ONLY a JWT. No database URL, no Turso token.
+
+/** A student profile as returned by the teacher-scoped endpoints. */
+export interface TeacherStudentProfile {
+  student_id: string;
+  ssn_encrypted: string;
+  student_name_ar: string | null;
+  gender: 'M' | 'F' | null;
+  gov_code: string | null;
+  admin_zone: string | null;
+  school_name: string | null;
+  grade_level: number | null;
+  class_name: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+/** A search hit from the STUDENT database, flagged with roster membership. */
+export interface StudentSearchHit extends TeacherStudentProfile {
+  imported: boolean;
+}
+
+export interface StudentGradeRow {
+  subject_name: string;
+  grade_value: string;
+  updated_at: string | null;
+}
+
+export interface StudentAttendanceRow {
+  date: string;
+  status: 'present' | 'absent' | 'late' | 'excused';
+  note: string | null;
+}
+
+export interface StudentWeeklyRow {
+  subject_name: string;
+  week_number: number;
+  score: number;
+  max_score: number;
+}
+
+/** The full academic view of one student the teacher owns. */
+export interface TeacherStudentDetail {
+  student: TeacherStudentProfile;
+  grades: StudentGradeRow[];
+  attendance: StudentAttendanceRow[];
+  weekly: StudentWeeklyRow[];
+  cached?: boolean;
+}
+
+export interface TeacherDashboardStats {
+  teacher_id: string;
+  totals: { students: number; classes: number; schools: number; grades: number[] };
+  architecture: { identity_source: string; student_source: string; cache: string };
+}
+
+/**
+ * Search the STUDENT database. This is how a teacher finds a student who is
+ * NOT in their own database — the backend reads the student DB, flags which
+ * hits are already imported, and caches the page for 60s per teacher.
+ */
+export async function searchStudents(params: {
+  q?: string;
+  school_name?: string;
+  grade_level?: number;
+  class_name?: string;
+  limit?: number;
+}): Promise<{
+  query: Record<string, unknown>;
+  count: number;
+  results: StudentSearchHit[];
+  cached?: boolean;
+}> {
+  const qs = new URLSearchParams();
+  if (params.q) qs.set('q', params.q);
+  if (params.school_name) qs.set('school_name', params.school_name);
+  if (params.grade_level) qs.set('grade_level', String(params.grade_level));
+  if (params.class_name) qs.set('class_name', params.class_name);
+  if (params.limit) qs.set('limit', String(params.limit));
+  return request(`teacher/students/search?${qs.toString()}`, { method: 'GET', auth: 'teacher' });
+}
+
+/**
+ * Import an EXISTING student (found via searchStudents) into the roster. Only
+ * the relation pointer is written to the teacher DB; the profile is imported
+ * from the student DB and cached by the backend.
+ */
+export async function importStudent(student_id: string): Promise<{
+  message: string;
+  imported: boolean;
+  source: string;
+  student: TeacherStudentProfile;
+}> {
+  return request('teacher/students/import', { method: 'POST', auth: 'teacher', body: { student_id } });
+}
+
+/**
+ * ADD a brand-new student. The backend creates the row in the STUDENT
+ * DATABASE (never the teacher DB) and then links it. Omit `ssn_encrypted` and
+ * the backend mints a 14-digit id — clients may never choose their own.
+ */
+export async function addTeacherStudent(payload: {
+  student_name_ar: string;
+  grade_level: number;
+  ssn_encrypted?: string;
+  gender?: 'M' | 'F';
+  class_name?: string;
+  school_name?: string;
+  admin_zone?: string;
+  gov_code?: string;
+}): Promise<{ message: string; created: boolean; stored_in: string; student: TeacherStudentProfile }> {
+  return request('teacher/students/add', { method: 'POST', auth: 'teacher', body: payload });
+}
+
+/** Full academic view of one owned student (imported from the student DB + cached). */
+export async function getTeacherStudentDetail(student_id: string): Promise<TeacherStudentDetail> {
+  return request(`teacher/students/${encodeURIComponent(student_id)}`, { method: 'GET', auth: 'teacher' });
+}
+
+/** Edit an owned student — the UPDATE lands in the STUDENT database. */
+export async function updateTeacherStudent(
+  student_id: string,
+  payload: {
+    student_name_ar?: string;
+    gender?: 'M' | 'F';
+    grade_level?: number;
+    class_name?: string;
+    school_name?: string;
+    admin_zone?: string;
+    gov_code?: string;
+  },
+): Promise<{ message: string; stored_in: string; student: TeacherStudentProfile }> {
+  return request(`teacher/students/${encodeURIComponent(student_id)}`, {
+    method: 'PATCH',
+    auth: 'teacher',
+    body: payload,
+  });
+}
+
+/** Save grades for an owned student → student_grades in the STUDENT database. */
+export async function saveTeacherStudentGrades(
+  student_id: string,
+  grades: { subject_name: string; grade_value: string }[],
+): Promise<{ message: string; updated: number; stored_in: string }> {
+  return request(`teacher/students/${encodeURIComponent(student_id)}/grades`, {
+    method: 'POST',
+    auth: 'teacher',
+    body: { grades },
+  });
+}
+
+/** Save one attendance record for an owned student → STUDENT database. */
+export async function saveTeacherStudentAttendance(
+  student_id: string,
+  payload: { date?: string; status: 'present' | 'absent' | 'late' | 'excused'; note?: string },
+): Promise<{ message: string; date: string; status: string; stored_in: string }> {
+  return request(`teacher/students/${encodeURIComponent(student_id)}/attendance`, {
+    method: 'POST',
+    auth: 'teacher',
+    body: payload,
+  });
+}
+
+/** Header stats for the teacher dashboard (served from the cached roster). */
+export async function getTeacherDashboardStats(): Promise<TeacherDashboardStats> {
+  return request('teacher/dashboard', { method: 'GET', auth: 'teacher' });
+}
