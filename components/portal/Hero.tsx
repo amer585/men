@@ -94,14 +94,14 @@ function ProductMock() {
         <div className="min-w-0 flex-1 bg-[var(--surface)] p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[15px] font-bold text-[var(--ink)]">مرحباً، مريم أحمد</p>
+              <p className="text-[15px] font-bold text-[var(--ink)]">مرحباً، عامر عماد</p>
               <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">
                 الصف الثالث الابتدائي · فصل أ
               </p>
             </div>
             <span className="chip chip-health shrink-0">
               <BadgeCheck className="h-3 w-3" />
-              طالبة
+              طالب
             </span>
           </div>
 
@@ -203,7 +203,7 @@ function EmergencyPhoneMock() {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[10px] font-semibold text-[var(--ink-3)]">اسم الطالب</p>
-              <p className="truncate text-base font-bold text-[var(--ink)]">مريم أحمد محمود</p>
+              <p className="truncate text-base font-bold text-[var(--ink)]">عامر عماد</p>
               <p dir="ltr" className="mt-1 font-mono text-[10px] tabular-nums text-[var(--ink-3)]">
                 30501011234567
               </p>

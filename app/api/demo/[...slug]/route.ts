@@ -34,7 +34,7 @@ const SCHOOL = {
 const DEMO_STUDENT = {
   ssn_encrypted: '29601011234567',
   grade_level: 8,
-  student_name_ar: 'محمد أحمد إبراهيم',
+  student_name_ar: 'عامر عماد',
   school_name: SCHOOL.school_name,
   class_name: '1/8',
   admin_zone: SCHOOL.admin_zone,
@@ -81,7 +81,7 @@ const SUBJECT_GRADES: Record<string, string> = {
 };
 
 const ROSTER_NAMES: Array<[string, 'M' | 'F']> = [
-  ['محمد أحمد إبراهيم', 'M'],
+  ['عامر عماد', 'M'],
   ['سارة محمود علي', 'F'],
   ['أحمد خالد سعيد', 'M'],
   ['نور الدين حسن', 'M'],
