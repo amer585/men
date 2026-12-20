@@ -73,7 +73,7 @@ export function StudentDashboard({ student, onLogout, theme, onToggleTheme }: Pr
           setLoading(false);
           return;
         }
-        await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+        await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
       }
     }
   }
@@ -96,7 +96,7 @@ export function StudentDashboard({ student, onLogout, theme, onToggleTheme }: Pr
             setLoading(false);
             return;
           }
-          await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+          await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
         }
       }
     })();

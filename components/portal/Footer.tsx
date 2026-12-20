@@ -49,8 +49,7 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-[var(--ink-2)]">
-              منصة موحّدة لإدارة البيانات الدراسية والحضور والدرجات، مع نظام الرعاية الصحية
-              والطوارئ المدرسية وبطاقة الطوارئ QR.
+              منصة موحّدة للإدارة الدراسية والرعاية الصحية.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <span className="chip">
@@ -105,9 +104,6 @@ export function Footer() {
               </span>{' '}
               إدارتنا الشاملة · صحة لينك
             </span>
-          </p>
-          <p className="text-[11.5px] text-[var(--ink-3)]">
-            صُنع بعناية لخدمة المدارس المصرية
           </p>
         </div>
       </div>

@@ -14,7 +14,6 @@ import {
   QrCode,
   ScanLine,
   ShieldCheck,
-  Sparkles,
   UserCheck,
   Users,
 } from 'lucide-react';
@@ -24,74 +23,29 @@ interface HeroProps {
 }
 
 const FEATURES = [
-  {
-    icon: GraduationCap,
-    title: 'الدرجات والتقييمات',
-    description: 'سجل درجات كل طالب وفصل، محدَّث لحظة إدخاله من المعلّم أو الإدارة.',
-    health: false,
-  },
-  {
-    icon: ClipboardCheck,
-    title: 'الحضور والغياب',
-    description: 'تسجيل يومي سريع مع متابعة نسب الحضور لكل صف خلال العام الدراسي.',
-    health: false,
-  },
-  {
-    icon: HeartPulse,
-    title: 'الملف الطبي بالرقم القومي',
-    description: 'فصيلة الدم، الحساسية، والأدوية الحالية — بطاقة صحية واحدة لكل طالب.',
-    health: true,
-  },
-  {
-    icon: QrCode,
-    title: 'بطاقة الطوارئ QR',
-    description: 'رمز واحد يفتح صفحة طوارئ فورية لجهات الاتصال وتعليمات الإسعاف.',
-    health: true,
-  },
-  {
-    icon: ShieldCheck,
-    title: 'وصول حسب الدور',
-    description: 'صفحة دخول واحدة توجّه كل مستخدم إلى لوحته — طالب، معلّم، أو إدارة.',
-    health: false,
-  },
-  {
-    icon: UserCheck,
-    title: 'تفعيل إداري للمعلّمين',
-    description: 'حسابات المعلّمين الجديدة تُراجَع وتُفعَّل من إدارة المدرسة قبل الدخول.',
-    health: false,
-  },
+  { icon: GraduationCap, title: 'الدرجات', description: 'سجل فوري لكل طالب وفصل.', health: false },
+  { icon: ClipboardCheck, title: 'الحضور', description: 'تسجيل يومي بنقرة واحدة.', health: false },
+  { icon: HeartPulse, title: 'الملف الطبي', description: 'فصيلة الدم والحساسية والأدوية.', health: true },
+  { icon: QrCode, title: 'بطاقة QR', description: 'مسح واحد يفتح بيانات الطوارئ.', health: true },
+  { icon: ShieldCheck, title: 'وصول حسب الدور', description: 'كل دور يرى ما يخصّه فقط.', health: false },
+  { icon: UserCheck, title: 'تفعيل إداري', description: 'حسابات المعلّمين تُراجَع أولاً.', health: false },
 ];
 
 const STEPS = [
-  {
-    n: '01',
-    title: 'سجّل الدخول بدورك',
-    description: 'الطالب برقم القومي والمعلّم بريده والإدارة باسم المستخدم — من بوابة واحدة.',
-    icon: Users,
-  },
-  {
-    n: '02',
-    title: 'تابع من لوحتك',
-    description: 'درجات، حضور، جدول، إعلانات، وسجل طبي — كل ما يخصّك في مكان واحد.',
-    icon: BookOpen,
-  },
-  {
-    n: '03',
-    title: 'امسح QR عند الطوارئ',
-    description: 'بطاقة صحية فورية عبر رمز واحد: فصيلة الدم، التنبيهات، وجهات الاتصال.',
-    icon: ScanLine,
-  },
+  { n: '01', title: 'سجّل الدخول بدورك', description: 'طالب، معلّم، أو إدارة.', icon: Users },
+  { n: '02', title: 'تابع من لوحتك', description: 'درجات وحضور وسجل طبي.', icon: BookOpen },
+  { n: '03', title: 'امسح QR عند الطوارئ', description: 'بيانات فورية بلا تسجيل دخول.', icon: ScanLine },
 ];
 
 const CAPABILITIES = [
-  { value: '12', label: 'صفاً دراسياً', hint: 'من الأول للثانوية' },
-  { value: '8', label: 'فصائل دم', hint: 'في البطاقة الطبية' },
-  { value: '14', label: 'رقماً قومياً', hint: 'بحث فوري ودقيق' },
-  { value: '3', label: 'أدوار', hint: 'طالب · معلّم · إدارة' },
+  { value: '12', label: 'صفاً دراسياً' },
+  { value: '8', label: 'فصائل دم' },
+  { value: '14', label: 'رقماً قومياً' },
+  { value: '3', label: 'أدوار' },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Product preview mock — real UI, zero placeholder bars                */
+/* Product preview mock — real UI                                      */
 /* ------------------------------------------------------------------ */
 function ProductMock() {
   return (
@@ -138,7 +92,6 @@ function ProductMock() {
 
         {/* Content */}
         <div className="min-w-0 flex-1 bg-[var(--surface)] p-4 sm:p-5">
-          {/* Greeting row */}
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[15px] font-bold text-[var(--ink)]">مرحباً، مريم أحمد</p>
@@ -223,12 +176,12 @@ function ProductMock() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Phone mock for the emergency page showcase                           */
+/* Phone mock for the emergency showcase                               */
 /* ------------------------------------------------------------------ */
 function EmergencyPhoneMock() {
   return (
     <div
-      className="relative mx-auto w-full max-w-[290px] rounded-[2.2rem] border-[7px] border-[var(--ink)] bg-[var(--surface)] p-3 shadow-[0_40px_80px_-40px_rgba(12,20,36,0.45)]"
+      className="relative mx-auto w-full max-w-[290px] animate-float rounded-[2.2rem] border-[7px] border-[var(--ink)] bg-[var(--surface)] p-3 shadow-[0_40px_80px_-40px_rgba(12,20,36,0.45)]"
       aria-label="معاينة بطاقة الطوارئ على الهاتف"
     >
       <span
@@ -236,7 +189,6 @@ function EmergencyPhoneMock() {
         aria-hidden="true"
       />
       <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
-        {/* Phone header */}
         <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] px-3.5 py-3">
           <div className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--emergency)] text-white">
@@ -248,7 +200,6 @@ function EmergencyPhoneMock() {
         </div>
 
         <div className="space-y-2.5 p-3.5">
-          {/* Name + blood */}
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[10px] font-semibold text-[var(--ink-3)]">اسم الطالب</p>
@@ -265,13 +216,11 @@ function EmergencyPhoneMock() {
             </span>
           </div>
 
-          {/* Allergy */}
           <div className="flex items-center gap-2 rounded-xl bg-[var(--emergency)] px-3 py-2.5 text-white">
             <HeartPulse className="h-4 w-4 shrink-0" strokeWidth={2} />
             <p className="text-[11.5px] font-bold leading-snug">حساسية شديدة: بنسلين</p>
           </div>
 
-          {/* Call buttons */}
           <div className="space-y-2">
             {['الأب · 0100 123 4567', 'المدرسة · 022 345 6789'].map((c) => (
               <div
@@ -300,8 +249,8 @@ export function Hero({ onLogin }: HeroProps) {
   return (
     <div className="pb-4">
       {/* ================= HERO ================= */}
-      <section className="grid grid-cols-1 items-center gap-12 pt-4 pb-10 lg:grid-cols-12 lg:gap-14 lg:pt-10 lg:pb-16">
-        {/* Copy */}
+      <section className="grid grid-cols-1 items-center gap-10 pt-4 pb-10 lg:grid-cols-12 lg:gap-12 lg:pt-10 lg:pb-16">
+        {/* Copy — short and punchy */}
         <div className="lg:col-span-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-[11.5px] font-semibold text-[var(--ink-2)] shadow-[0_1px_2px_rgba(12,20,36,0.04)]">
             <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -319,16 +268,11 @@ export function Hero({ onLogin }: HeroProps) {
             في مكان واحد.
           </h1>
 
-          <p className="mt-6 max-w-xl text-[15.5px] leading-[1.95] text-[var(--ink-2)]">
-            منصة عربية تجمع المتابعة الأكاديمية مع الملف الطبي بالرقم القومي وبطاقة الطوارئ{' '}
-            <span dir="ltr" className="font-semibold text-[var(--ink)]">
-              QR
-            </span>{' '}
-            عبر نظام صحة لينك — وصول آمن ودقيق لكل حساب.
+          <p className="mt-5 text-[16px] font-medium leading-relaxed text-[var(--ink-2)]">
+            درجاتك وحضورك وملفك الطبي — بوصول واحد آمن.
           </p>
 
-          {/* CTAs */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={onLogin}
@@ -344,25 +288,23 @@ export function Hero({ onLogin }: HeroProps) {
               استعرض المزايا
             </a>
           </div>
-
-          {/* Trust row */}
-          <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5">
-            {['دخول موحّد للأدوار الثلاثة', 'ملف طبي برقم قومي واحد', 'رمز QR جاهز للطوارئ'].map(
-              (t) => (
-                <li key={t} className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-2)]">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--health-soft)] text-[var(--health-deep)] ring-1 ring-[var(--health-line)]">
-                    <Check className="h-3 w-3" strokeWidth={2.6} />
-                  </span>
-                  {t}
-                </li>
-              ),
-            )}
-          </ul>
         </div>
 
-        {/* Product mock */}
+        {/* Product mock on generated glow backdrop */}
         <div className="animate-rise lg:col-span-6">
-          <ProductMock />
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-[var(--line)] p-3 sm:p-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/hero-glow.jpg"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70 dark:opacity-20"
+            />
+            <div className="relative animate-float">
+              <ProductMock />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -370,37 +312,30 @@ export function Hero({ onLogin }: HeroProps) {
       <section className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] shadow-[0_1px_2px_rgba(12,20,36,0.04)] md:grid-cols-4">
         {CAPABILITIES.map((c) => (
           <div key={c.label} className="bg-[var(--surface)] px-5 py-5 text-center">
-            <p
-              dir="ltr"
-              className="text-3xl font-bold tabular-nums leading-none text-[var(--ink)]"
-            >
+            <p dir="ltr" className="text-3xl font-bold tabular-nums leading-none text-[var(--ink)]">
               {c.value}
             </p>
             <p className="mt-2 text-[13px] font-semibold text-[var(--ink)]">{c.label}</p>
-            <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">{c.hint}</p>
           </div>
         ))}
       </section>
 
       {/* ================= FEATURES ================= */}
       <section id="features" className="scroll-mt-24 pt-16 md:pt-24">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-xl text-center">
           <span className="eyebrow">المزايا</span>
           <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-snug text-[var(--ink)]">
-            كل ما تحتاجه المدرسة — في واجهة واحدة هادئة
+            كل ما تحتاجه المدرسة
           </h2>
-          <p className="mt-3.5 text-[15px] leading-relaxed text-[var(--ink-2)]">
-            من الدرجات والحضور إلى السجل الطبي وبطاقة الطوارئ، صُمّمت كل شاشة لتكون واضحة وسريعة.
-          </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => {
             const Icon = f.icon;
             return (
               <div
                 key={f.title}
-                className={`group rounded-2xl border bg-[var(--surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 ${
+                className={`group rounded-2xl border bg-[var(--surface)] p-5 transition-all duration-200 hover:-translate-y-1 ${
                   f.health
                     ? 'border-[var(--health-line)] shadow-[0_1px_2px_rgba(12,20,36,0.04)] hover:shadow-[0_16px_40px_-24px_rgba(5,150,105,0.35)]'
                     : 'border-[var(--line)] shadow-[0_1px_2px_rgba(12,20,36,0.04)] hover:shadow-[0_16px_40px_-24px_rgba(12,20,36,0.3)]'
@@ -427,14 +362,14 @@ export function Hero({ onLogin }: HeroProps) {
 
       {/* ================= HOW IT WORKS ================= */}
       <section id="how" className="scroll-mt-24 pt-16 md:pt-24">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-xl text-center">
           <span className="eyebrow">كيف تعمل</span>
           <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-snug text-[var(--ink)]">
             ثلاث خطوات فقط
           </h2>
         </div>
 
-        <div className="relative mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3">
           {STEPS.map((s) => {
             const Icon = s.icon;
             return (
@@ -465,39 +400,43 @@ export function Hero({ onLogin }: HeroProps) {
 
       {/* ================= EMERGENCY SHOWCASE ================= */}
       <section id="emergency" className="scroll-mt-24 pt-16 md:pt-24">
-        <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[0_1px_2px_rgba(12,20,36,0.04)] md:p-10 lg:grid-cols-2 lg:p-12">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--emergency-soft)] px-3 py-1.5 text-[11.5px] font-bold text-[var(--emergency-deep)] ring-1 ring-[var(--emergency-line)]">
-              <HeartPulse className="h-3.5 w-3.5" strokeWidth={2.2} />
-              صفحة الطوارئ
-            </span>
-            <h2 className="mt-5 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold leading-snug text-[var(--ink)]">
-              مسح واحد… وتصلك بيانات الطوارئ كاملة
-            </h2>
-            <p className="mt-4 text-[15px] leading-[1.9] text-[var(--ink-2)]">
-              رمز
-              <span dir="ltr" className="mx-1.5 font-semibold text-[var(--ink)]">
-                QR
+        <div className="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[0_1px_2px_rgba(12,20,36,0.04)] md:p-10 lg:p-12">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/health-glow.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 dark:opacity-15"
+          />
+          <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--emergency-soft)] px-3 py-1.5 text-[11.5px] font-bold text-[var(--emergency-deep)] ring-1 ring-[var(--emergency-line)]">
+                <HeartPulse className="h-3.5 w-3.5" strokeWidth={2.2} />
+                صفحة الطوارئ
               </span>
-              يفتح صفحة مهيّأة للهاتف تعرض فصيلة الدم، تنبيهات الحساسية، والأدوية — مع أزرار اتصال
-              كبيرة بجهات الطوارئ.
-            </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                'قراءة واضحة تحت ضوء النهار وبدون تسجيل دخول',
-                'أزرار اتصال فورية بأرقام ولي الأمر والإدارة',
-                'تعليمات الإسعاف الأولي الخاصة بالطالب',
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-2.5 text-[14px] text-[var(--ink-2)]">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--health-soft)] text-[var(--health-deep)] ring-1 ring-[var(--health-line)]">
-                    <Check className="h-3 w-3" strokeWidth={2.6} />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
+              <h2 className="mt-5 text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold leading-snug text-[var(--ink)]">
+                مسح واحد وتصلك كل بيانات الطوارئ
+              </h2>
+              <p className="mt-4 text-[15px] font-medium text-[var(--ink-2)]">
+                فصيلة الدم، التنبيهات، والأدوية — مع أزرار اتصال فورية.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {['قراءة واضحة تحت ضوء النهار', 'أزرار اتصال فورية', 'تعليمات الإسعاف الخاصة بالطالب'].map(
+                  (t) => (
+                    <li key={t} className="flex items-center gap-2.5 text-[14px] font-medium text-[var(--ink-2)]">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--health-soft)] text-[var(--health-deep)] ring-1 ring-[var(--health-line)]">
+                        <Check className="h-3 w-3" strokeWidth={2.6} />
+                      </span>
+                      {t}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+            <EmergencyPhoneMock />
           </div>
-          <EmergencyPhoneMock />
         </div>
       </section>
 
@@ -505,21 +444,9 @@ export function Hero({ onLogin }: HeroProps) {
       <section id="security" className="scroll-mt-24 pt-16 md:pt-24">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
-            {
-              icon: ShieldCheck,
-              title: 'وصول حسب الدور',
-              text: 'كل دور يرى ما يخصّه فقط — لا بيانات مشتركة بين الأدوار.',
-            },
-            {
-              icon: Lock,
-              title: 'جلسات مؤمّنة',
-              text: 'رموز دخول موقّعة وصلاحيات محدَّدة لكل جلسة استخدام.',
-            },
-            {
-              icon: UserCheck,
-              title: 'تفعيل إداري',
-              text: 'حسابات المعلّمين تُراجَع وتُفعَّل من إدارة المدرسة قبل الدخول.',
-            },
+            { icon: ShieldCheck, title: 'وصول حسب الدور', text: 'لا بيانات مشتركة بين الأدوار.' },
+            { icon: Lock, title: 'جلسات مؤمّنة', text: 'رموز موقّعة وصلاحيات محدَّدة.' },
+            { icon: UserCheck, title: 'تفعيل إداري', text: 'مراجعة قبل فتح الحساب.' },
           ].map((s) => {
             const Icon = s.icon;
             return (
@@ -532,7 +459,7 @@ export function Hero({ onLogin }: HeroProps) {
                 </span>
                 <div>
                   <h3 className="text-[14px] font-bold text-[var(--ink)]">{s.title}</h3>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--ink-2)]">{s.text}</p>
+                  <p className="mt-1 text-[12.5px] text-[var(--ink-2)]">{s.text}</p>
                 </div>
               </div>
             );
@@ -542,39 +469,37 @@ export function Hero({ onLogin }: HeroProps) {
 
       {/* ================= CTA ================= */}
       <section className="pt-16 md:pt-24">
-        <div className="relative overflow-hidden rounded-3xl bg-[#0c1424] px-6 py-12 text-center shadow-[0_32px_64px_-32px_rgba(12,20,36,0.55)] md:px-12 md:py-16">
+        <div className="relative overflow-hidden rounded-3xl bg-[#0c1424] px-6 py-14 text-center shadow-[0_32px_64px_-32px_rgba(12,20,36,0.55)] md:px-12 md:py-16">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/cta-aurora.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
+          />
           <span
-            className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[420px] -translate-x-1/2 rounded-full bg-[var(--health)]/20 blur-3xl"
+            className="pointer-events-none absolute inset-0 bg-[#0c1424]/55"
             aria-hidden="true"
           />
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11.5px] font-semibold text-white/80">
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
-              جاهز للبدء
-            </span>
-            <h2 className="mx-auto mt-5 max-w-xl text-[clamp(1.5rem,3vw,2.2rem)] font-bold leading-snug text-white">
+            <h2 className="mx-auto max-w-xl text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-snug text-white">
               افتح بوابتك الموحّدة اليوم
             </h2>
-            <p className="mx-auto mt-3.5 max-w-md text-[14.5px] leading-relaxed text-white/65">
-              سجّل الدخول بدورك — طالب، معلّم، أو إدارة — وتابع كل شيء من مكان واحد.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 flex justify-center">
               <button
                 type="button"
                 onClick={onLogin}
-                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-8 text-[15px] font-bold text-[var(--ink)] transition-all hover:bg-white/90 active:translate-y-px"
+                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-white px-8 text-[15px] font-bold text-[#0c1424] transition-all hover:-translate-y-0.5 hover:bg-white/90 active:translate-y-0"
               >
                 <span>تسجيل الدخول</span>
                 <ArrowLeft className="h-4 w-4" strokeWidth={2} />
               </button>
-              <span className="text-[12.5px] font-medium text-white/50">
-                دخول موحّد لجميع الحسابات المعتمدة
-              </span>
             </div>
           </div>
         </div>
       </section>
-
     </div>
   );
 }
