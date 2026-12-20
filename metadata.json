@@ -1,0 +1,6 @@
+{
+  "name": "Student Medical QR Passport",
+  "description": "Premium Aegis clinical triage portal providing paramedics, nurses, and faculty instant decrypted access to secure student medical warning cards, emergency protocols, and contact rosters via QR verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

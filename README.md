@@ -1,39 +1,29 @@
----
-title: Madrasatuna Student Portal
-emoji: 🏫
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 8080
-pinned: false
----
+# إدارتنا الشاملة × صحة لينك
 
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+منصة موحّدة (Next.js 15 + React 19 + Tailwind CSS v4 + TypeScript) تجمع بين:
+- **إدارتنا الشاملة**: بوابات الطلاب والمعلمين والإدارة، الدرجات والتقييمات الأسبوعية، الحضور والغياب، الجدول الدراسي، الإعلانات، وتكليف/اعتماد المعلمين.
+- **صحة لينك (الرعاية الصحية والطوارئ)**: السجلات الطبية للطلاب (فصيلة الدم، الحساسية، الأمراض المزمنة، الأدوية، تعليمات الإسعاف الأولي)، جهات اتصال الطوارئ، وجواز السفر الصحي برمز **QR** وصفحة الطوارئ العامة `/emergency/[student_uuid]`.
 
-# 🏫 Madrasatuna Student Portal
+## متغيرات البيئة المطلوبة (`.env.local`)
 
-Modern, responsive student portal for the Egyptian curriculum. Built with React, Vite, and Tailwind CSS.
+```env
+TURSO_URL="libsql://<your-db>.aws-eu-west-1.turso.io"
+TURSO_AUTH_TOKEN="<your-turso-db-token>"
+# اختياري: تغيير رابط الباك-إند المدرسي
+# NEXT_PUBLIC_API_BASE_URL="https://amer585-intlaqa-backend.hf.space/api"
+# اختياري: مفتاح توقيع جلسات العيادة المدرسية
+# SEHALINK_SESSION_SECRET="<random-secret>"
+```
 
-### 🌐 Project Overview
-This portal provides students with access to their weekly assessments, monthly exams, attendance records, and academic schedules.
+## التشغيل محلياً
 
-### 🔑 Features
-- **Dynamic Dashboard**: Personalized student data visualization.
-- **Academic Tracking**: View scores for Arabic, Math, English, and more.
-- **Schedule Management**: Class schedules and school announcements.
-- **Modern UI**: Dark/Light mode support with premium aesthetics.
+```bash
+npm install
+npm run dev
+```
 
-### 🛠️ Local Development
+## البناء والنشر (Altare / Node.js)
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- **Install command:** `npm install`
+- **Build command:** `npm run build`
+- **Start command:** `npx next start -H 0.0.0.0 -p $PORT`

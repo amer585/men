@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-cairo), 'Cairo', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --animate-fade: fade 0.3s ease both;
+  --animate-rise: rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-tab-rise: tabRise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fill: fillBar 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tabRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fillBar {
+  from {
+    width: 0%;
+  }
+}
+
+:root {
+  --canvas: #f7f8fa;
+  --surface: #ffffff;
+  --surface-subtle: #f9fafb;
+  --border-hairline: #e6e8ec;
+  --border-strong: #d5d9e0;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-subtle: #64748b;
+  --health: #059669;
+  --health-hover: #047857;
+  --emergency: #e11d48;
+}
+
+html.dark {
+  --canvas: #0a0e17;
+  --surface: #111622;
+  --surface-subtle: #0d121c;
+  --border-hairline: #1f2937;
+  --border-strong: #2d3a4d;
+  --ink: #f8fafc;
+  --ink-muted: #cbd5e1;
+  --ink-subtle: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm minimalist canvas — no orbs, no heavy gradients, no visual noise */
+.portal-backdrop {
+  background-color: var(--canvas);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(247, 248, 250, 0) 240px
+  );
+}
+
+html.dark .portal-backdrop {
+  background-color: var(--canvas);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(10, 14, 23, 0) 260px
+  );
+}
+
+/* Hairline elevated card surface */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 8px 24px -18px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 28px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Quiet nested surface */
+.surface-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid #eceef2;
+}
+
+html.dark .surface-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid #1c2534;
+}
+
+/* Primary action button — refined ink */
+.btn-primary {
+  background-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #1e293b;
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.28);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.16);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+html.dark .btn-primary {
+  background-color: #f8fafc;
+  color: #020617;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .btn-primary:hover:not(:disabled) {
+  background-color: #e2e8f0;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .btn-primary:focus-visible {
+  box-shadow: 0 0 0 3px rgba(248, 250, 252, 0.22);
+}
+
+/* Health action button — surgical emerald reserved for medical actions */
+.btn-health {
+  background-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(5, 150, 105, 0.18);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+}
+
+.btn-health:hover:not(:disabled) {
+  background-color: #047857;
+  box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.32);
+}
+
+.btn-health:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.btn-health:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+}
+
+.btn-health:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Shared hairline form control */
+.field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  padding: 0.65rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.field-input::placeholder {
+  color: #94a3b8;
+}
+
+.field-input:hover:not(:focus):not(:disabled) {
+  border-color: #bfc6d1;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.field-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--surface-subtle);
+}
+
+html.dark .field-input {
+  border-color: #263142;
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+html.dark .field-input::placeholder {
+  color: #64748b;
+}
+
+html.dark .field-input:hover:not(:focus):not(:disabled) {
+  border-color: #36455c;
+}
+
+html.dark .field-input:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.14);
+}
+
+/* Tabular figures for national IDs, grades, dates, and numeric tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.animate-rise {
+  animation: rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tab-rise {
+  animation: tabRise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fill {
+  animation: fillBar 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-tab-rise,
+  .animate-fill {
+    animation: none;
+  }
+}
+
+/* Quiet thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .portal-backdrop {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
