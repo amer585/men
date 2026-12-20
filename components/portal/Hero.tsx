@@ -252,7 +252,15 @@ export function Hero({ onLogin }: HeroProps) {
       <section className="grid grid-cols-1 items-center gap-10 pt-4 pb-10 lg:grid-cols-12 lg:gap-12 lg:pt-10 lg:pb-16">
         {/* Copy — short and punchy */}
         <div className="lg:col-span-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-[11.5px] font-semibold text-[var(--ink-2)] shadow-[0_1px_2px_rgba(12,20,36,0.04)]">
+          <span
+            className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold shadow-[0_1px_2px_rgba(12,20,36,0.04)]"
+            style={{
+              background:
+                'linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(115deg, rgba(5,150,105,0.55), rgba(14,165,233,0.5), rgba(99,102,241,0.55)) border-box',
+              border: '1px solid transparent',
+              color: 'var(--ink-2)',
+            }}
+          >
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--health)] opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--health)]" />
@@ -265,7 +273,7 @@ export function Hero({ onLogin }: HeroProps) {
             <br />
             والرعاية الصحية
             <br />
-            في مكان واحد.
+            <span className="text-gradient">في مكان واحد.</span>
           </h1>
 
           <p className="mt-5 text-[16px] font-medium leading-relaxed text-[var(--ink-2)]">
@@ -292,14 +300,14 @@ export function Hero({ onLogin }: HeroProps) {
 
         {/* Product mock on generated glow backdrop */}
         <div className="animate-rise lg:col-span-6">
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-[var(--line)] p-3 sm:p-5">
+          <div className="hero-ring relative rounded-[1.75rem] p-3 shadow-[0_40px_90px_-45px_rgba(12,20,36,0.5)] sm:p-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/hero-glow.jpg"
               alt=""
               aria-hidden="true"
               decoding="async"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70 dark:opacity-20"
+              className="pointer-events-none absolute inset-0 h-full w-full rounded-[1.75rem] object-cover opacity-70 dark:opacity-20"
             />
             <div className="relative animate-float">
               <ProductMock />
@@ -470,6 +478,7 @@ export function Hero({ onLogin }: HeroProps) {
       {/* ================= CTA ================= */}
       <section className="pt-16 md:pt-24">
         <div className="relative overflow-hidden rounded-3xl bg-[#0c1424] px-6 py-14 text-center shadow-[0_32px_64px_-32px_rgba(12,20,36,0.55)] md:px-12 md:py-16">
+          <span className="gradient-bar absolute inset-x-0 top-0 h-1" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/cta-aurora.jpg"

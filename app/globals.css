@@ -232,6 +232,79 @@ html.dark .portal-backdrop::after {
   animation: floatY 7s ease-in-out infinite;
 }
 
+/* ============================================================
+   EYE-CATCHING ACCENTS
+   ============================================================ */
+@property --ring-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.text-gradient {
+  background-image: linear-gradient(115deg, #059669 0%, #0ea5e9 52%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .text-gradient {
+  background-image: linear-gradient(115deg, #34d399 0%, #38bdf8 52%, #a5b4fc 100%);
+}
+
+/* rotating conic light ring around the hero frame */
+.hero-ring {
+  position: relative;
+}
+
+.hero-ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--ring-angle),
+    rgba(5, 150, 105, 0.85),
+    rgba(14, 165, 233, 0.85),
+    rgba(99, 102, 241, 0.85),
+    rgba(236, 72, 153, 0.55),
+    rgba(5, 150, 105, 0.85)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: ringSpin 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes ringSpin {
+  to { --ring-angle: 360deg; }
+}
+
+/* gradient hairline for dark bands */
+.gradient-bar {
+  background-image: linear-gradient(
+    90deg,
+    #059669,
+    #0ea5e9,
+    #6366f1,
+    #ec4899,
+    #059669
+  );
+  background-size: 300% 100%;
+  animation: barSlide 6s linear infinite;
+}
+
+@keyframes barSlide {
+  to { background-position: -300% 0; }
+}
+
 /* Elevated hairline card — layered, never heavy */
 .surface-card {
   background-color: var(--surface);
@@ -285,7 +358,10 @@ html.dark .portal-backdrop::after {
 .btn-primary {
   background-color: var(--ink);
   color: #ffffff;
-  box-shadow: var(--shadow-btn);
+  box-shadow:
+    var(--shadow-btn),
+    0 6px 28px -14px rgba(5, 150, 105, 0.45),
+    0 6px 28px -14px rgba(99, 102, 241, 0.4);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -638,7 +714,9 @@ html.dark .nav-item.is-health.is-active {
   .animate-float,
   .skel,
   .portal-backdrop::before,
-  .portal-backdrop::after {
+  .portal-backdrop::after,
+  .hero-ring::before,
+  .gradient-bar {
     animation: none;
   }
 }
