@@ -141,7 +141,6 @@ export default function HomePage() {
     }
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function openLogin(tab: LoginTab = 'student') {
@@ -322,7 +321,9 @@ export default function HomePage() {
         className={
           isDashboardView
             ? 'flex-1'
-            : 'mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-10'
+            : view === 'landing'
+              ? 'flex-1 w-full'
+              : 'mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-10'
         }
       >
         {body}

@@ -305,6 +305,63 @@ html.dark .text-gradient {
   to { background-position: -300% 0; }
 }
 
+/* ============================================================
+   ZERO-TO-HERO: dark stage + scroll reveals
+   ============================================================ */
+.hero-stage {
+  position: relative;
+  background-color: #0a0e17;
+}
+
+.hero-aurora {
+  position: absolute;
+  inset: -12% -6%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-aurora-a {
+  background:
+    radial-gradient(46% 44% at 18% 8%, rgba(16, 185, 129, 0.32), transparent 62%),
+    radial-gradient(44% 40% at 88% 4%, rgba(99, 102, 241, 0.3), transparent 62%),
+    radial-gradient(40% 38% at 55% 40%, rgba(14, 165, 233, 0.16), transparent 70%);
+  animation: auroraA 22s ease-in-out infinite alternate;
+}
+
+.hero-aurora-b {
+  background:
+    radial-gradient(40% 38% at 80% 85%, rgba(16, 185, 129, 0.2), transparent 66%),
+    radial-gradient(36% 34% at 8% 70%, rgba(99, 102, 241, 0.18), transparent 66%),
+    radial-gradient(30% 30% at 50% 100%, rgba(236, 72, 153, 0.12), transparent 70%);
+  animation: auroraB 30s ease-in-out infinite alternate;
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* brighter gradient text on the dark stage */
+.hero-stage .text-gradient {
+  background-image: linear-gradient(115deg, #34d399 0%, #38bdf8 52%, #a5b4fc 100%);
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
 /* Elevated hairline card — layered, never heavy */
 .surface-card {
   background-color: var(--surface);
@@ -716,8 +773,17 @@ html.dark .nav-item.is-health.is-active {
   .portal-backdrop::before,
   .portal-backdrop::after,
   .hero-ring::before,
-  .gradient-bar {
+  .gradient-bar,
+  .hero-aurora-a,
+  .hero-aurora-b,
+  .reveal {
     animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
