@@ -246,8 +246,6 @@ export default function HomePage() {
         onStudentSuccess={onStudentLogin}
         onTeacherSuccess={onTeacherLogin}
         onStaffSuccess={onStaffLogin}
-        onTeacherRegister={() => setView('teacher-register')}
-        onAdminRegister={() => setView('admin-register')}
         onBack={() => setView('landing')}
       />
     );

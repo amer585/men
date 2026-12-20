@@ -38,8 +38,6 @@ interface UnifiedLoginProps {
   onStudentSuccess: (profile: StudentProfile, token?: string) => void;
   onTeacherSuccess: (account: TeacherAccount) => void;
   onStaffSuccess: (user: StaffUser) => void;
-  onTeacherRegister: () => void;
-  onAdminRegister: () => void;
   onBack: () => void;
 }
 
@@ -148,8 +146,6 @@ export function UnifiedLogin({
   onStudentSuccess,
   onTeacherSuccess,
   onStaffSuccess,
-  onTeacherRegister,
-  onAdminRegister,
   onBack,
 }: UnifiedLoginProps) {
   const [tab, setTab] = useState<LoginTab>(initialTab);
@@ -520,16 +516,9 @@ export function UnifiedLogin({
                     </button>
                   </form>
 
-                  <div className="mt-6 border-t border-[var(--line)] pt-5 text-center text-xs text-[var(--ink-2)]">
-                    ليس لديك حساب معلّم؟{' '}
-                    <button
-                      type="button"
-                      onClick={onTeacherRegister}
-                      className="font-bold text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 transition hover:decoration-[var(--ink)]"
-                    >
-                      إنشاء حساب جديد
-                    </button>
-                  </div>
+                  <p className="mt-6 border-t border-[var(--line)] pt-5 text-center text-xs text-[var(--ink-3)]">
+                    الحسابات تُنشأ من قبل إدارة المدرسة.
+                  </p>
                 </>
               )}
             </div>
@@ -606,16 +595,9 @@ export function UnifiedLogin({
                 </button>
               </form>
 
-              <div className="mt-6 border-t border-[var(--line)] pt-5 text-center text-xs text-[var(--ink-2)]">
-                لا يوجد حساب إدارة بعد؟{' '}
-                <button
-                  type="button"
-                  onClick={onAdminRegister}
-                  className="font-bold text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 transition hover:decoration-[var(--ink)]"
-                >
-                  إنشاء حساب الإدارة
-                </button>
-              </div>
+              <p className="mt-6 border-t border-[var(--line)] pt-5 text-center text-xs text-[var(--ink-3)]">
+                الحسابات تُنشأ من قبل إدارة النظام.
+              </p>
             </div>
           )}
 
