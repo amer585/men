@@ -180,7 +180,6 @@ html.dark .portal-backdrop {
   inset: -15% -8%;
   pointer-events: none;
   z-index: -1;
-  will-change: transform;
 }
 
 .portal-backdrop::before {
@@ -235,12 +234,6 @@ html.dark .portal-backdrop::after {
 /* ============================================================
    EYE-CATCHING ACCENTS
    ============================================================ */
-@property --ring-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
 .text-gradient {
   background-image: linear-gradient(115deg, #059669 0%, #0ea5e9 52%, #6366f1 100%);
   -webkit-background-clip: text;
@@ -252,7 +245,7 @@ html.dark .text-gradient {
   background-image: linear-gradient(115deg, #34d399 0%, #38bdf8 52%, #a5b4fc 100%);
 }
 
-/* rotating conic light ring around the hero frame */
+/* conic light ring around the hero frame — static (zero per-frame paint) */
 .hero-ring {
   position: relative;
 }
@@ -264,12 +257,12 @@ html.dark .text-gradient {
   border-radius: inherit;
   padding: 2px;
   background: conic-gradient(
-    from var(--ring-angle),
-    rgba(5, 150, 105, 0.85),
-    rgba(14, 165, 233, 0.85),
-    rgba(99, 102, 241, 0.85),
-    rgba(236, 72, 153, 0.55),
-    rgba(5, 150, 105, 0.85)
+    from 135deg,
+    rgba(5, 150, 105, 0.9),
+    rgba(14, 165, 233, 0.9),
+    rgba(99, 102, 241, 0.9),
+    rgba(236, 72, 153, 0.6),
+    rgba(5, 150, 105, 0.9)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -279,15 +272,10 @@ html.dark .text-gradient {
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: ringSpin 7s linear infinite;
   pointer-events: none;
 }
 
-@keyframes ringSpin {
-  to { --ring-angle: 360deg; }
-}
-
-/* gradient hairline for dark bands */
+/* gradient hairline for dark bands — static */
 .gradient-bar {
   background-image: linear-gradient(
     90deg,
@@ -297,12 +285,6 @@ html.dark .text-gradient {
     #ec4899,
     #059669
   );
-  background-size: 300% 100%;
-  animation: barSlide 6s linear infinite;
-}
-
-@keyframes barSlide {
-  to { background-position: -300% 0; }
 }
 
 /* ============================================================
@@ -311,29 +293,54 @@ html.dark .text-gradient {
 .hero-stage {
   position: relative;
   background-color: #0a0e17;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.4px);
+  background-size: 26px 26px;
 }
 
 .hero-aurora {
   position: absolute;
   inset: -12% -6%;
   pointer-events: none;
-  will-change: transform;
 }
 
 .hero-aurora-a {
   background:
-    radial-gradient(46% 44% at 18% 8%, rgba(16, 185, 129, 0.32), transparent 62%),
-    radial-gradient(44% 40% at 88% 4%, rgba(99, 102, 241, 0.3), transparent 62%),
-    radial-gradient(40% 38% at 55% 40%, rgba(14, 165, 233, 0.16), transparent 70%);
-  animation: auroraA 22s ease-in-out infinite alternate;
+    radial-gradient(52% 48% at 16% 6%, rgba(16, 185, 129, 0.46), transparent 64%),
+    radial-gradient(48% 44% at 90% 2%, rgba(99, 102, 241, 0.42), transparent 64%),
+    radial-gradient(44% 42% at 55% 42%, rgba(14, 165, 233, 0.24), transparent 72%);
 }
 
 .hero-aurora-b {
   background:
-    radial-gradient(40% 38% at 80% 85%, rgba(16, 185, 129, 0.2), transparent 66%),
-    radial-gradient(36% 34% at 8% 70%, rgba(99, 102, 241, 0.18), transparent 66%),
-    radial-gradient(30% 30% at 50% 100%, rgba(236, 72, 153, 0.12), transparent 70%);
+    radial-gradient(44% 42% at 80% 86%, rgba(16, 185, 129, 0.32), transparent 68%),
+    radial-gradient(40% 38% at 6% 70%, rgba(99, 102, 241, 0.28), transparent 68%),
+    radial-gradient(34% 34% at 50% 100%, rgba(236, 72, 153, 0.18), transparent 72%);
+}
+
+/* only the hero stage's auroras animate (emergency band stays static) */
+.hero-stage .hero-aurora-a {
+  animation: auroraA 22s ease-in-out infinite alternate;
+}
+
+.hero-stage .hero-aurora-b {
   animation: auroraB 30s ease-in-out infinite alternate;
+}
+
+/* static floor glow behind the hanging product mock */
+.hero-floor-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -16%;
+  width: 78%;
+  height: 58%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(16, 185, 129, 0.3),
+    rgba(99, 102, 241, 0.14) 55%,
+    transparent 76%
+  );
+  pointer-events: none;
 }
 
 .hero-grain {
@@ -772,10 +779,8 @@ html.dark .nav-item.is-health.is-active {
   .skel,
   .portal-backdrop::before,
   .portal-backdrop::after,
-  .hero-ring::before,
-  .gradient-bar,
-  .hero-aurora-a,
-  .hero-aurora-b,
+  .hero-stage .hero-aurora-a,
+  .hero-stage .hero-aurora-b,
   .reveal {
     animation: none;
   }

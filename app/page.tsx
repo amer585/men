@@ -321,9 +321,7 @@ export default function HomePage() {
         className={
           isDashboardView
             ? 'flex-1'
-            : view === 'landing'
-              ? 'flex-1 w-full'
-              : 'mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-10'
+            : 'mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-10'
         }
       >
         {body}

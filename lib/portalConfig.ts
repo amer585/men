@@ -1,14 +1,12 @@
-const DEFAULT_BACKEND_ORIGIN = 'https://amer585-intlaqa-backend.hf.space';
-
-function resolveApiBaseUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
-  if (configured && configured.length > 0) {
-    return configured.replace(/\/$/, '');
-  }
-  return `${DEFAULT_BACKEND_ORIGIN}/api`;
-}
-
-export const API_BASE_URL = resolveApiBaseUrl();
+// Showcase mode: the original HF backend space is offline/private, so all
+// education API calls go to the built-in demo backend (app/api/demo/...)
+// which serves seeded demo data. To restore the real backend later, set
+// NEXT_PUBLIC_API_BASE_URL back to https://amer585-intlaqa-backend.hf.space/api
+const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+export const API_BASE_URL =
+  configured && configured.length > 0
+    ? configured.replace(/\/$/, '')
+    : '/api/demo';
 
 const STAFF_TOKEN_KEY = 'intlaqa_staff_token';
 const TEACHER_TOKEN_KEY = 'intlaqa_teacher_token';
