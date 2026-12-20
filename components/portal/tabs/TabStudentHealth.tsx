@@ -62,13 +62,13 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
         <div className="surface-card rounded-2xl p-6">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-2">
-              <div className="h-6 w-48 rounded-lg bg-slate-200 dark:bg-slate-800" />
-              <div className="h-4 w-32 rounded-md bg-slate-100 dark:bg-slate-800/70" />
+              <div className="h-6 w-48 rounded-lg bg-[var(--surface-3)]" />
+              <div className="h-4 w-32 rounded-md bg-[var(--surface-3)]" />
             </div>
-            <div className="h-16 w-24 rounded-2xl bg-slate-100 dark:bg-slate-800/70" />
+            <div className="h-16 w-24 rounded-2xl bg-[var(--surface-3)]" />
           </div>
         </div>
-        <div className="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800/60" />
+        <div className="h-14 rounded-2xl bg-[var(--surface-3)]" />
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
             <div className="surface-card h-32 rounded-2xl" />
@@ -114,15 +114,15 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
           <HeartPulse className="h-6 w-6" />
         </div>
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+        <h3 className="text-lg font-bold text-[var(--ink)]">
           لم يتم تسجيل بطاقتك الصحية بعد
         </h3>
-        <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-[var(--ink-2)]">
           يرجى التواصل مع معلمك أو إدارة المدرسة لإنشاء ملفك الطبي وربطه برقمك القومي، ليظهر لك جواز السفر الصحي QR هنا فوراً.
         </p>
         <div className="mx-auto mt-5 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs dark:border-slate-800 dark:bg-slate-800/70">
           <IdCard className="h-3.5 w-3.5 text-slate-400" />
-          <span className="font-medium text-slate-500 dark:text-slate-400">رقمك القومي:</span>
+          <span className="font-medium text-[var(--ink-2)]">رقمك القومي:</span>
           <code
             dir="ltr"
             className="font-mono font-bold tracking-wider text-slate-900 tabular-nums dark:text-slate-100"
@@ -161,7 +161,7 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
             <h2 className="mt-2.5 truncate text-xl font-bold tracking-tight text-slate-900 md:text-2xl dark:text-slate-50">
               {getFullName(bundle.student)}
             </h2>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--ink-2)]">
               <span className="inline-flex items-center gap-1.5">
                 <IdCard className="h-3.5 w-3.5 text-slate-400" />
                 <span dir="ltr" className="font-mono font-semibold tabular-nums">
@@ -232,7 +232,7 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
           <div className="surface-card rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-2)]">
               <HeartPulse
                 className={`h-4 w-4 ${hasChronic ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}
               />
@@ -241,7 +241,7 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
             <p
               className={`mt-3 text-sm font-bold leading-relaxed ${
                 hasChronic
-                  ? 'text-slate-900 dark:text-slate-50'
+                  ? 'text-[var(--ink)]'
                   : 'text-emerald-700 dark:text-emerald-400'
               }`}
             >
@@ -250,23 +250,23 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
           </div>
 
           <div className="surface-card rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-2)]">
               <Pill
-                className={`h-4 w-4 ${hasMeds ? 'text-slate-900 dark:text-slate-200' : 'text-slate-400'}`}
+                className={`h-4 w-4 ${hasMeds ? 'text-[var(--ink)]' : 'text-slate-400'}`}
               />
               <span>الأدوية الحالية</span>
             </div>
-            <p className="mt-3 text-sm font-bold leading-relaxed text-slate-900 dark:text-slate-50">
+            <p className="mt-3 text-sm font-bold leading-relaxed text-[var(--ink)]">
               {formatMedicalValue(med?.current_medications)}
             </p>
           </div>
 
           <div className="surface-card rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-2)]">
               <FileText className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span>تعليمات الإسعاف الأولي</span>
             </div>
-            <p className="mt-3 text-sm font-medium leading-relaxed text-slate-800 dark:text-slate-200">
+            <p className="mt-3 text-sm font-medium leading-relaxed text-[var(--ink)]">
               {med?.special_instructions?.trim() ||
                 'تطبيق الإسعافات الأولية القياسية وإبلاغ ولي الأمر فوراً.'}
             </p>
@@ -314,7 +314,7 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
       {/* Emergency Contacts */}
       <section className="surface-card rounded-2xl p-5 md:p-6">
         <div className="mb-4 flex items-center gap-2">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-slate-50">
+          <h3 className="text-sm font-bold text-[var(--ink)]">
             جهات اتصال الطوارئ
           </h3>
           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums dark:bg-slate-800 dark:text-slate-300">
@@ -334,10 +334,10 @@ export function TabStudentHealth({ student }: { student: StudentProfile }) {
                 className="surface-subtle flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 p-4 dark:border-slate-800"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-50">
+                  <p className="truncate text-sm font-bold text-[var(--ink)]">
                     {c.contact_name}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-[var(--ink-2)]">
                     {c.relationship_to_student}
                   </p>
                 </div>

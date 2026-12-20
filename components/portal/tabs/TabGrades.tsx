@@ -83,7 +83,7 @@ function CustomTooltip({
       <div className="space-y-1.5">
         {payload.map((entry) => (
           <div key={entry.name} className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+            <span className="flex items-center gap-1.5 text-[var(--ink-2)]">
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: entry.color }}
@@ -128,7 +128,7 @@ export function TabGrades({ data }: { data: PortalData }) {
       {data.average && (
         <section className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 md:p-6">
           <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">المعدل العام التراكمي</p>
+            <p className="text-xs font-medium text-[var(--ink-2)]">المعدل العام التراكمي</p>
             <div className="mt-1.5 flex items-baseline gap-2">
               <span className="text-3xl font-bold tracking-tight tabular-nums text-slate-950 dark:text-white">
                 {data.average}
@@ -137,8 +137,8 @@ export function TabGrades({ data }: { data: PortalData }) {
                 / 50
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              بناءً على <span className="tabular-nums font-semibold text-slate-700 dark:text-slate-300">{data.grades.length}</span> مواد مسجّلة
+            <p className="mt-1 text-xs text-[var(--ink-2)]">
+              بناءً على <span className="tabular-nums font-semibold text-[var(--ink-2)]">{data.grades.length}</span> مواد مسجّلة
             </p>
           </div>
           <div className="relative flex h-16 w-16 items-center justify-center">
@@ -177,7 +177,7 @@ export function TabGrades({ data }: { data: PortalData }) {
               <h2 className="text-sm font-bold text-slate-950 dark:text-white">
                 التقييمات الأسبوعية
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[var(--ink-2)]">
                 تطور مستوى الأداء الأسبوعي عبر المواد
               </p>
             </div>
@@ -188,7 +188,7 @@ export function TabGrades({ data }: { data: PortalData }) {
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                   viewMode === 'chart'
                     ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-900 dark:text-white'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    : 'text-slate-500 hover:text-[var(--ink)] dark:hover:text-slate-200'
                 }`}
               >
                 <TrendingUp className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -200,7 +200,7 @@ export function TabGrades({ data }: { data: PortalData }) {
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                   viewMode === 'table'
                     ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-900 dark:text-white'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    : 'text-slate-500 hover:text-[var(--ink)] dark:hover:text-slate-200'
                 }`}
               >
                 <Table2 className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -258,7 +258,7 @@ export function TabGrades({ data }: { data: PortalData }) {
                 {subjects.map((subj, i) => (
                   <span
                     key={subj}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--ink-2)]"
                   >
                     <span
                       className="h-2 w-2 rounded-full"
@@ -273,7 +273,7 @@ export function TabGrades({ data }: { data: PortalData }) {
             <div className="overflow-x-auto" dir="rtl">
               <table className="w-full min-w-[560px] text-right text-xs">
                 <thead className="bg-slate-50/80 text-slate-500 dark:bg-slate-800/40 dark:text-slate-400">
-                  <tr className="border-b border-slate-200/80 dark:border-slate-800">
+                  <tr className="border-b border-[var(--line)]">
                     <th className="sticky right-0 bg-slate-50 px-4 py-3 font-semibold dark:bg-slate-800/80">
                       المادة
                     </th>
@@ -284,7 +284,7 @@ export function TabGrades({ data }: { data: PortalData }) {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                <tbody className="divide-y divide-[var(--line)]">
                   {subjects.map((subj) => (
                     <tr
                       key={subj}
@@ -299,7 +299,7 @@ export function TabGrades({ data }: { data: PortalData }) {
                           <td
                             key={i}
                             dir="ltr"
-                            className="px-3 py-3 text-center font-mono tabular-nums text-slate-600 dark:text-slate-300"
+                            className="px-3 py-3 text-center font-mono tabular-nums text-[var(--ink-2)]"
                           >
                             {wa ? wa.score.toFixed(1) : '—'}
                           </td>
@@ -325,11 +325,11 @@ export function TabGrades({ data }: { data: PortalData }) {
         </header>
 
         {data.grades.length === 0 ? (
-          <div className="px-6 py-12 text-center text-xs text-slate-500 dark:text-slate-400">
+          <div className="px-6 py-12 text-center text-xs text-[var(--ink-2)]">
             لا توجد درجات مسجّلة حتى الآن.
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="divide-y divide-[var(--line)]">
             {data.grades.map((g) => {
               const val = parseFloat(g.grade_value);
               const numVal = Number.isNaN(val) ? 0 : val;
@@ -352,7 +352,7 @@ export function TabGrades({ data }: { data: PortalData }) {
                   </div>
 
                   <div className="sm:col-span-5">
-                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
                       <div
                         className={`animate-fill h-full rounded-full ${meta.bar}`}
                         style={{ width: `${pct}%` }}

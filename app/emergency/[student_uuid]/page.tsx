@@ -86,30 +86,35 @@ export default function EmergencyPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f8fa] p-6 text-slate-900">
-        <RefreshCw className="mb-3 h-7 w-7 animate-spin text-rose-600" />
-        <p className="text-sm font-semibold text-slate-600">جارٍ تحميل بطاقة الطوارئ الصحية…</p>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white p-6">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e11d48]/10 text-[#e11d48]">
+          <RefreshCw className="h-7 w-7 animate-spin" strokeWidth={2} />
+        </span>
+        <p className="mt-4 text-sm font-bold text-[#0c1424]">
+          جارٍ تحميل بطاقة الطوارئ الصحية…
+        </p>
+        <p className="mt-1 text-xs text-[#64748b]">يرجى الانتظار لحظات</p>
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f8fa] p-6 text-center">
-        <div className="w-full max-w-sm rounded-2xl border border-[#e6e8ec] bg-white p-8 shadow-xs">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-rose-600">
-            <ShieldAlert className="h-6 w-6" />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white p-6 text-center">
+        <div className="w-full max-w-sm rounded-3xl border border-[#e9ecf2] bg-white p-8 shadow-[0_1px_2px_rgba(12,20,36,0.05),0_24px_48px_-24px_rgba(12,20,36,0.18)]">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fff1f3] text-[#e11d48] ring-1 ring-[#fecdd3]">
+            <ShieldAlert className="h-7 w-7" strokeWidth={2} />
           </div>
-          <h1 className="text-lg font-bold text-slate-900">تعذّر فتح بطاقة الطوارئ</h1>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+          <h1 className="text-lg font-bold text-[#0c1424]">تعذّر فتح بطاقة الطوارئ</h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#64748b]">
             {error || 'رابط رمز QR غير صالح أو تم حذف السجل الصحي.'}
           </p>
           <button
             type="button"
             onClick={() => router.push('/')}
-            className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0c1424] px-5 text-sm font-bold text-white transition hover:bg-[#1b2536]"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" strokeWidth={2} />
             <span>العودة إلى إدارتنا الشاملة</span>
           </button>
         </div>
@@ -126,69 +131,70 @@ export default function EmergencyPage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] text-slate-900">
-      {/* Ultra-clear light mobile-first emergency bar */}
-      <header className="sticky top-0 z-20 border-b border-[#e6e8ec] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
+    <div className="min-h-screen bg-[#f4f6f9] text-[#0c1424]">
+      {/* Sticky emergency header */}
+      <header className="sticky top-0 z-20 border-b border-[#e9ecf2] bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-600 text-white">
-              <HeartPulse className="h-5 w-5" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e11d48] text-white shadow-[0_4px_12px_-4px_rgba(225,29,72,0.6)]">
+              <HeartPulse className="h-5 w-5" strokeWidth={2.1} />
             </span>
             <div>
-              <p className="text-sm font-bold leading-tight text-slate-900">
+              <p className="text-[14px] font-bold leading-tight text-[#0c1424]">
                 بطاقة الطوارئ الصحية
               </p>
-              <p className="text-[11px] font-medium text-emerald-700">
+              <p className="text-[11px] font-semibold text-[#059669]">
                 إدارتنا الشاملة · صحة لينك
               </p>
             </div>
           </div>
-          <span className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700">
+          <span className="rounded-full bg-[#e11d48] px-3 py-1.5 text-[11px] font-bold text-white">
             حالة طوارئ
           </span>
         </div>
       </header>
 
-      <main className="mx-auto max-w-xl space-y-3.5 px-4 py-5 pb-10">
-        {/* Student Identity + Blood Type */}
-        <section className="rounded-2xl border border-[#e6e8ec] bg-white p-5">
+      <main className="mx-auto max-w-xl space-y-3.5 px-4 py-5 pb-12">
+        {/* Student Identity + giant Blood Type */}
+        <section className="rounded-3xl border border-[#e9ecf2] bg-white p-5 shadow-[0_1px_2px_rgba(12,20,36,0.04)]">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-slate-500">اسم الطالب</p>
-              <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+              <p className="text-[11px] font-bold text-[#8b95a9]">اسم الطالب</p>
+              <h1 className="mt-1 text-[26px] font-bold leading-tight text-[#0c1424]">
                 {fullName}
               </h1>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-600">
+              <div className="mt-3.5 flex flex-wrap gap-2">
                 {student.grade_level && (
-                  <span className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-semibold">
+                  <span className="rounded-lg border border-[#e9ecf2] bg-[#f8fafc] px-2.5 py-1 text-xs font-bold text-[#4c576b]">
                     {gradeLabel(student.grade_level)}
                   </span>
                 )}
                 {student.date_of_birth && (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium">
-                    <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#e9ecf2] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#4c576b]">
+                    <Calendar className="h-3.5 w-3.5 text-[#8b95a9]" />
                     <span dir="ltr" className="font-mono tabular-nums">
                       {student.date_of_birth}
                     </span>
                   </span>
                 )}
               </div>
-              <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                <IdCard className="h-3.5 w-3.5 text-slate-400" />
+              <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[#64748b]">
+                <IdCard className="h-4 w-4 text-[#8b95a9]" />
                 <span dir="ltr" className="font-mono font-semibold tabular-nums">
                   {student.student_id_number}
                 </span>
               </p>
             </div>
 
-            <div className="shrink-0 rounded-2xl border-2 border-rose-200 bg-rose-50 px-4 py-3 text-center">
-              <p className="flex items-center justify-center gap-1 text-[10px] font-bold text-rose-700">
-                <Droplets className="h-3 w-3" />
+            {/* Blood type — the most important number on the card */}
+            <div className="shrink-0 rounded-2xl border-2 border-[#e11d48] bg-[#fff1f3] px-4 py-3 text-center">
+              <p className="flex items-center justify-center gap-1 text-[10.5px] font-bold text-[#be123c]">
+                <Droplets className="h-3.5 w-3.5" strokeWidth={2.4} />
                 فصيلة الدم
               </p>
               <p
                 dir="ltr"
-                className="mt-0.5 font-mono text-3xl font-bold tracking-tight text-rose-700 tabular-nums"
+                className="mt-0.5 font-mono text-[34px] font-bold leading-none tracking-tight text-[#e11d48] tabular-nums"
               >
                 {medical_record?.blood_type || '—'}
               </p>
@@ -198,22 +204,24 @@ export default function EmergencyPage() {
 
         {/* High-Visibility Allergy Banner */}
         {hasAllergies ? (
-          <section className="rounded-2xl bg-rose-600 p-5 text-white">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0" />
-              <div>
-                <h2 className="text-xs font-bold tracking-wide text-rose-100">
+          <section className="rounded-3xl bg-[#e11d48] p-5 text-white shadow-[0_16px_32px_-16px_rgba(225,29,72,0.55)]">
+            <div className="flex items-start gap-3.5">
+              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
+                <AlertTriangle className="h-5 w-5" strokeWidth={2.2} />
+              </span>
+              <div className="min-w-0">
+                <h2 className="text-[11.5px] font-bold tracking-wide text-white/85">
                   تنبيه حساسية شديدة
                 </h2>
-                <p className="mt-1 text-lg font-bold leading-snug">
+                <p className="mt-1 text-xl font-bold leading-snug">
                   {formatMedicalValue(medical_record?.allergies)}
                 </p>
               </div>
             </div>
           </section>
         ) : (
-          <section className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-xs font-semibold text-emerald-900">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
+          <section className="flex items-center gap-2.5 rounded-2xl border border-[#c7efe0] bg-[#ecfdf5] px-4 py-3.5 text-xs font-bold text-[#047857]">
+            <ShieldCheck className="h-5 w-5 shrink-0" strokeWidth={2.1} />
             <span>لا توجد حساسيات حرجة مسجّلة لهذا الطالب.</span>
           </section>
         )}
@@ -222,50 +230,56 @@ export default function EmergencyPage() {
         <div className="grid gap-3 sm:grid-cols-2">
           <section
             className={`rounded-2xl border bg-white p-4 ${
-              hasChronic ? 'border-rose-200' : 'border-[#e6e8ec]'
+              hasChronic ? 'border-[#fecdd3]' : 'border-[#e9ecf2]'
             }`}
           >
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#64748b]">
               <HeartPulse
-                className={`h-4 w-4 ${hasChronic ? 'text-rose-600' : 'text-emerald-600'}`}
+                className={`h-4 w-4 ${hasChronic ? 'text-[#e11d48]' : 'text-[#059669]'}`}
+                strokeWidth={2}
               />
               <span>الأمراض المزمنة</span>
             </div>
-            <p className="mt-2 text-sm font-bold leading-relaxed text-slate-900">
+            <p className="mt-2 text-[15px] font-bold leading-relaxed text-[#0c1424]">
               {formatMedicalValue(medical_record?.chronic_conditions)}
             </p>
           </section>
 
-          <section className="rounded-2xl border border-[#e6e8ec] bg-white p-4">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-              <Pill className="h-4 w-4 text-slate-700" />
+          <section className="rounded-2xl border border-[#e9ecf2] bg-white p-4">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#64748b]">
+              <Pill className="h-4 w-4 text-[#0c1424]" strokeWidth={2} />
               <span>الأدوية الحالية</span>
             </div>
-            <p className="mt-2 text-sm font-bold leading-relaxed text-slate-900">
+            <p className="mt-2 text-[15px] font-bold leading-relaxed text-[#0c1424]">
               {formatMedicalValue(medical_record?.current_medications)}
             </p>
           </section>
         </div>
 
         {/* Special First Aid Instructions */}
-        <section className="rounded-2xl border border-[#e6e8ec] bg-white p-5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-            <FileText className="h-4 w-4 text-emerald-600" />
+        <section className="rounded-2xl border border-[#e9ecf2] bg-white p-5">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#64748b]">
+            <FileText className="h-4 w-4 text-[#059669]" strokeWidth={2} />
             <span>تعليمات الإسعاف الأولي والطوارئ</span>
           </div>
-          <p className="mt-2 text-sm font-medium leading-relaxed text-slate-800">
+          <p className="mt-2.5 text-[15px] font-medium leading-[1.9] text-[#0c1424]">
             {medical_record?.special_instructions?.trim() ||
               'تطبيق الإسعافات الأولية القياسية وإبلاغ ولي الأمر فوراً.'}
           </p>
         </section>
 
         {/* Emergency Contacts — Large Touch-Friendly One-Tap Call Buttons */}
-        <section className="rounded-2xl border border-[#e6e8ec] bg-white p-5">
-          <h2 className="mb-3.5 text-sm font-bold text-slate-900">
-            جهات اتصال الطوارئ — اضغط للاتصال الفوري
-          </h2>
+        <section className="rounded-3xl border border-[#e9ecf2] bg-white p-5 shadow-[0_1px_2px_rgba(12,20,36,0.04)]">
+          <div className="mb-4 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ecfdf5] text-[#059669] ring-1 ring-[#c7efe0]">
+              <Phone className="h-4 w-4" strokeWidth={2.1} />
+            </span>
+            <h2 className="text-sm font-bold text-[#0c1424]">
+              جهات اتصال الطوارئ — اضغط للاتصال الفوري
+            </h2>
+          </div>
           {emergency_contacts.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs text-slate-500">
+            <p className="rounded-xl border border-dashed border-[#dbe1ea] py-7 text-center text-xs font-medium text-[#8b95a9]">
               لا توجد جهات اتصال مسجلة.
             </p>
           ) : (
@@ -273,31 +287,31 @@ export default function EmergencyPage() {
               {emergency_contacts.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-xl border border-[#e6e8ec] bg-[#f7f8fa] p-4"
+                  className="rounded-2xl border border-[#e9ecf2] bg-[#f8fafc] p-4"
                 >
-                  <div className="mb-3">
-                    <p className="text-base font-bold text-slate-900">{c.contact_name}</p>
-                    <p className="text-xs font-medium text-slate-500">
+                  <div className="mb-3 flex items-baseline justify-between gap-2">
+                    <p className="text-base font-bold text-[#0c1424]">{c.contact_name}</p>
+                    <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-[#4c576b] ring-1 ring-[#e9ecf2]">
                       {c.relationship_to_student}
-                    </p>
+                    </span>
                   </div>
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-2.5">
                     <a
                       href={`tel:${c.phone_number_primary}`}
-                      className="flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-4 text-base font-bold text-white transition hover:bg-emerald-700 active:bg-emerald-800"
+                      className="flex min-h-[56px] w-full items-center justify-center gap-3 rounded-xl bg-[#059669] px-4 text-white transition active:scale-[0.99] hover:bg-[#047857]"
                     >
-                      <Phone className="h-5 w-5" />
-                      <span dir="ltr" className="font-mono tabular-nums">
+                      <Phone className="h-5 w-5" strokeWidth={2.2} />
+                      <span dir="ltr" className="font-mono text-lg font-bold tabular-nums">
                         {c.phone_number_primary}
                       </span>
                     </a>
                     {c.phone_number_secondary && (
                       <a
                         href={`tel:${c.phone_number_secondary}`}
-                        className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
+                        className="flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-xl border border-[#dbe1ea] bg-white px-4 text-[#0c1424] transition hover:bg-[#f8fafc]"
                       >
-                        <Phone className="h-4 w-4 text-slate-500" />
-                        <span dir="ltr" className="font-mono tabular-nums">
+                        <Phone className="h-4.5 w-4.5 text-[#64748b]" strokeWidth={2.1} />
+                        <span dir="ltr" className="font-mono text-base font-bold tabular-nums">
                           {c.phone_number_secondary}
                         </span>
                       </a>
@@ -309,9 +323,18 @@ export default function EmergencyPage() {
           )}
         </section>
 
-        <footer className="pt-2 text-center text-[11px] text-slate-400">
-          إدارتنا الشاملة · صحة لينك
-          {loadedAt ? ` · تم التحديث ${loadedAt}` : ''}
+        <footer className="flex flex-col items-center gap-1 pt-3 text-center">
+          <p className="text-[11.5px] font-semibold text-[#8b95a9]">
+            إدارتنا الشاملة · صحة لينك
+          </p>
+          {loadedAt && (
+            <p
+              dir="ltr"
+              className="text-[10.5px] tabular-nums text-[#a5adbd]"
+            >
+              Updated {loadedAt}
+            </p>
+          )}
         </footer>
       </main>
     </div>

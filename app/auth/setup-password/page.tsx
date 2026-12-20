@@ -101,10 +101,10 @@ function SetupPasswordForm() {
           <div className="mx-auto mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
             <KeyRound className="h-5 w-5" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">
             إعداد كلمة المرور
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-[var(--ink-2)]">
             إدارتنا الشاملة · صحة لينك
           </p>
         </div>
@@ -128,7 +128,7 @@ function SetupPasswordForm() {
         ) : !userProfile ? (
           <form onSubmit={handleValidate} className="space-y-4">
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 رمز الدعوة
               </span>
               <input
@@ -157,14 +157,14 @@ function SetupPasswordForm() {
         ) : (
           <form onSubmit={handleSubmitPassword} className="space-y-4">
             <div className="surface-subtle space-y-0.5 rounded-xl border border-slate-200/80 p-3.5 text-xs dark:border-slate-800">
-              <p className="font-bold text-slate-900 dark:text-slate-50">{userProfile.name}</p>
-              <p dir="ltr" className="text-left font-mono text-slate-500 dark:text-slate-400">
+              <p className="font-bold text-[var(--ink)]">{userProfile.name}</p>
+              <p dir="ltr" className="text-left font-mono text-[var(--ink-2)]">
                 {userProfile.email}
               </p>
             </div>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 كلمة المرور الجديدة
               </span>
               <div className="relative">
@@ -189,7 +189,7 @@ function SetupPasswordForm() {
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 تأكيد كلمة المرور
               </span>
               <input
@@ -229,7 +229,7 @@ function SetupPasswordForm() {
           <div className="mt-6 border-t border-slate-100 pt-4 text-center dark:border-slate-800">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-[var(--ink)] dark:hover:text-slate-100"
             >
               <ArrowRight className="h-3.5 w-3.5" />
               <span>العودة إلى الصفحة الرئيسية</span>

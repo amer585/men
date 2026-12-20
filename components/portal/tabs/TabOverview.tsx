@@ -79,8 +79,8 @@ export function TabOverview({ student, data, setTab }: Props) {
           return (
             <div key={s.label} className="surface-card rounded-2xl p-5">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{s.label}</p>
-                <Icon className="h-4 w-4 text-slate-400 dark:text-slate-500" strokeWidth={1.75} />
+                <p className="text-xs font-medium text-[var(--ink-2)]">{s.label}</p>
+                <Icon className="h-4 w-4 text-[var(--ink-3)]" strokeWidth={1.75} />
               </div>
               <div className="mt-2.5 flex items-baseline gap-1.5">
                 <span className="text-2xl font-bold tracking-tight tabular-nums text-slate-950 dark:text-white">
@@ -92,7 +92,7 @@ export function TabOverview({ student, data, setTab }: Props) {
                   </span>
                 )}
               </div>
-              <div className="mt-4 h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="mt-4 h-1 overflow-hidden rounded-full bg-[var(--surface-3)]">
                 <div
                   className={`animate-fill h-full rounded-full ${s.bar}`}
                   style={{ width: `${Math.min(Math.max(s.pct, 0), 100)}%` }}
@@ -113,7 +113,7 @@ export function TabOverview({ student, data, setTab }: Props) {
             <h2 className="text-sm font-bold text-slate-950 dark:text-white">
               بطاقتك الصحية ورمز الطوارئ QR
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-[var(--ink-2)]">
               اعرض فصيلة الدم، الحساسية، الأدوية، وبطاقة الطوارئ القابلة للطباعة من صحة لينك.
             </p>
           </div>
@@ -140,16 +140,16 @@ export function TabOverview({ student, data, setTab }: Props) {
               </h2>
             </div>
           </header>
-          <dl className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <dl className="divide-y divide-[var(--line)]">
             {schoolRows.map((row) => (
               <div
                 key={row.label}
                 className="flex items-center justify-between gap-4 px-5 py-3 text-xs sm:text-sm"
               >
-                <dt className="shrink-0 text-slate-500 dark:text-slate-400">{row.label}</dt>
+                <dt className="shrink-0 text-[var(--ink-2)]">{row.label}</dt>
                 <dd
                   dir={row.mono ? 'ltr' : 'rtl'}
-                  className={`truncate font-semibold text-slate-900 dark:text-slate-100 ${
+                  className={`truncate font-semibold text-[var(--ink)] ${
                     row.mono ? 'font-mono tabular-nums tracking-wide' : ''
                   }`}
                 >
@@ -166,7 +166,7 @@ export function TabOverview({ student, data, setTab }: Props) {
             <header className="border-b border-slate-100 px-5 py-3.5 dark:border-slate-800/80">
               <h2 className="text-xs font-semibold text-slate-900 dark:text-white">وصول سريع</h2>
             </header>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div className="divide-y divide-[var(--line)]">
               <QuickLinkRow
                 icon={Award}
                 label="استعراض الدرجات"
@@ -201,7 +201,7 @@ export function TabOverview({ student, data, setTab }: Props) {
                       latestAnn.importance === 'high' ? 'bg-rose-500' : 'bg-slate-400 dark:bg-slate-500'
                     }`}
                   />
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-semibold text-[var(--ink-2)]">
                     أحدث إعلان
                   </span>
                 </div>
@@ -213,7 +213,7 @@ export function TabOverview({ student, data, setTab }: Props) {
               <h3 className="mt-2.5 text-sm font-bold text-slate-950 dark:text-white">
                 {latestAnn.title}
               </h3>
-              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)]">
                 {latestAnn.content}
               </p>
             </button>
@@ -242,12 +242,12 @@ function QuickLinkRow({
       className="group flex w-full items-center gap-3 px-5 py-3.5 text-right transition hover:bg-slate-50 dark:hover:bg-slate-800/40"
     >
       <Icon className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-slate-900 dark:group-hover:text-white" strokeWidth={1.75} />
-      <span className="flex-1 text-xs font-semibold text-slate-900 dark:text-slate-100 sm:text-sm">
+      <span className="flex-1 text-xs font-semibold text-[var(--ink)] sm:text-sm">
         {label}
       </span>
       <span className="text-[11px] tabular-nums text-slate-400">{meta}</span>
       <ArrowLeft
-        className="h-3.5 w-3.5 text-slate-300 transition group-hover:-translate-x-0.5 group-hover:text-slate-600 dark:text-slate-600 dark:group-hover:text-slate-300"
+        className="h-3.5 w-3.5 text-slate-300 transition group-hover:-translate-x-0.5 group-hover:text-[var(--ink-2)] dark:group-hover:text-slate-300"
         strokeWidth={1.75}
       />
     </button>

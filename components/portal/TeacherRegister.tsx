@@ -91,35 +91,35 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
       <button
         type="button"
         onClick={onBack}
-        className="mb-5 inline-flex items-center gap-2 rounded-lg border border-slate-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+        className="btn-ghost mb-4 h-10 rounded-full px-4 text-xs"
       >
         <ArrowRight className="h-3.5 w-3.5" />
         <span>العودة للرئيسية</span>
       </button>
 
-      <div className="surface-card rounded-2xl p-6 sm:p-8">
+      <div className="surface-card rounded-3xl p-6 sm:p-9">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-3)] text-[var(--ink)] ring-1 ring-[var(--line)]">
             <UserPlus className="h-5 w-5" strokeWidth={1.75} />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          <h1 className="text-xl font-bold tracking-tight text-[var(--ink)]">
             تسجيل معلّم جديد
           </h1>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-2)]">
             ستتم مراجعة طلبك من إدارة المدرسة قبل تفعيل الحساب
           </p>
         </div>
 
         {done ? (
           <div className="space-y-4 text-center">
-            <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-5 dark:border-emerald-500/25 dark:bg-emerald-500/10">
-              <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-200/80 bg-white text-emerald-600 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400">
+            <div className="rounded-2xl border border-[var(--health-line)] bg-[var(--health-soft)] p-5">
+              <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--health-deep)] ring-1 ring-[var(--health-line)]">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
-              <p className="text-sm font-semibold text-emerald-950 dark:text-emerald-100">
+              <p className="text-sm font-bold text-[var(--ink)]">
                 تم استلام طلب التسجيل بنجاح
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-emerald-800/80 dark:text-emerald-300/80">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-2)]">
                 حسابك الآن قيد المراجعة من قِبل الإدارة.
               </p>
             </div>
@@ -130,7 +130,7 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
               type="button"
               onClick={pollStatus}
               disabled={checking}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="btn-outline h-11 w-full rounded-xl text-xs disabled:opacity-50"
             >
               {checking && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>{checking ? 'جارٍ التحقق…' : 'التحقق من حالة التفعيل'}</span>
@@ -139,7 +139,7 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
             <button
               type="button"
               onClick={onGoLogin}
-              className="btn-primary flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold"
+              className="btn-primary h-12 w-full rounded-xl text-sm"
             >
               <span>الذهاب لتسجيل الدخول</span>
               <ArrowLeft className="h-4 w-4" />
@@ -149,7 +149,7 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
           <>
             <form onSubmit={submit} className="space-y-4">
               <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <span className="field-label">
                   الاسم الكامل
                 </span>
                 <input
@@ -164,7 +164,7 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
               </label>
 
               <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <span className="field-label">
                   البريد الإلكتروني
                 </span>
                 <input
@@ -181,7 +181,7 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     رقم الهاتف
                   </span>
                   <input
@@ -196,7 +196,7 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     المادة الدراسية
                   </span>
                   <select
@@ -215,7 +215,7 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
               </div>
 
               <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <span className="field-label">
                   كلمة المرور (8 أحرف على الأقل)
                 </span>
                 <div className="relative">
@@ -262,12 +262,12 @@ export function TeacherRegister({ onBack, onGoLogin }: Props) {
               </button>
             </form>
 
-            <div className="mt-6 border-t border-slate-200/80 pt-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+            <div className="mt-6 border-t border-[var(--line)] pt-5 text-center text-xs text-[var(--ink-2)]">
               لديك حساب بالفعل؟{' '}
               <button
                 type="button"
                 onClick={onGoLogin}
-                className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 transition hover:decoration-slate-900 dark:text-slate-100 dark:decoration-slate-600 dark:hover:decoration-slate-100"
+                className="font-bold text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 transition hover:decoration-[var(--ink)]"
               >
                 تسجيل الدخول
               </button>

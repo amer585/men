@@ -3,75 +3,106 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-cairo), 'Cairo', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-plex-arabic), 'IBM Plex Sans Arabic', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-fade: fade 0.3s ease both;
-  --animate-rise: rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-tab-rise: tabRise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-tab-rise: tabRise 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fill: fillBar 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes tabRise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fillBar {
-  from {
-    width: 0%;
-  }
+  from { width: 0%; }
 }
 
+@keyframes skelSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   TOKENS — premium executive light-first system
+   ============================================================ */
 :root {
-  --canvas: #f7f8fa;
+  --canvas: #f4f6f9;
+  --canvas-glow: rgba(255, 255, 255, 0.7);
   --surface: #ffffff;
-  --surface-subtle: #f9fafb;
-  --border-hairline: #e6e8ec;
-  --border-strong: #d5d9e0;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --ink-subtle: #64748b;
+  --surface-2: #fbfcfe;
+  --surface-3: #f1f4f8;
+  --line: #e9ecf2;
+  --line-strong: #dbe1ea;
+  --ink: #0c1424;
+  --ink-2: #4c576b;
+  --ink-3: #8b95a9;
   --health: #059669;
-  --health-hover: #047857;
+  --health-deep: #047857;
+  --health-soft: #ecfdf5;
+  --health-line: #c7efe0;
   --emergency: #e11d48;
+  --emergency-deep: #be123c;
+  --emergency-soft: #fff1f3;
+  --emergency-line: #fecdd3;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-line: #fde68a;
+  --nav-active: #0c1424;
+  --nav-active-text: #ffffff;
+  --shadow-card:
+    0 1px 2px rgba(12, 20, 36, 0.04),
+    0 16px 40px -28px rgba(12, 20, 36, 0.22);
+  --shadow-pop:
+    0 2px 4px rgba(12, 20, 36, 0.05),
+    0 28px 64px -28px rgba(12, 20, 36, 0.3);
+  --shadow-btn: 0 1px 2px rgba(12, 20, 36, 0.16);
 }
 
 html.dark {
   --canvas: #0a0e17;
+  --canvas-glow: rgba(88, 130, 255, 0.05);
   --surface: #111622;
-  --surface-subtle: #0d121c;
-  --border-hairline: #1f2937;
-  --border-strong: #2d3a4d;
-  --ink: #f8fafc;
-  --ink-muted: #cbd5e1;
-  --ink-subtle: #94a3b8;
+  --surface-2: #0d121c;
+  --surface-3: #171e2c;
+  --line: #1f2937;
+  --line-strong: #2b3648;
+  --ink: #f2f5f9;
+  --ink-2: #b3bdd0;
+  --ink-3: #79849a;
+  --health: #10b981;
+  --health-deep: #34d399;
+  --health-soft: rgba(16, 185, 129, 0.1);
+  --health-line: rgba(16, 185, 129, 0.28);
+  --emergency: #fb7185;
+  --emergency-deep: #fda4af;
+  --emergency-soft: rgba(244, 63, 94, 0.12);
+  --emergency-line: rgba(244, 63, 94, 0.3);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.1);
+  --amber-line: rgba(251, 191, 36, 0.3);
+  --nav-active: #232c3e;
+  --nav-active-text: #f2f5f9;
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 18px 44px -28px rgba(0, 0, 0, 0.8);
+  --shadow-pop:
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 32px 72px -28px rgba(0, 0, 0, 0.9);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 html {
@@ -85,6 +116,7 @@ html.dark {
 
 body {
   font-family: var(--font-sans);
+  line-height: 1.75;
   overflow-x: hidden;
   background-color: var(--canvas);
   color: var(--ink);
@@ -93,185 +125,435 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Calm minimalist canvas — no orbs, no heavy gradients, no visual noise */
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+html.dark ::selection {
+  background: #e2e8f0;
+  color: #0c1424;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Tabular figures for national IDs, grades, dates, phones — unlayered on purpose */
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@layer components {
+/* ============================================================
+   SURFACES
+   ============================================================ */
 .portal-backdrop {
   background-color: var(--canvas);
-  background-image: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(247, 248, 250, 0) 240px
-  );
+  background-image:
+    radial-gradient(900px 420px at 85% -8%, var(--canvas-glow), transparent 60%),
+    radial-gradient(700px 380px at 0% 0%, rgba(5, 150, 105, 0.045), transparent 55%);
+  background-attachment: fixed;
 }
 
 html.dark .portal-backdrop {
-  background-color: var(--canvas);
-  background-image: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.025) 0%,
-    rgba(10, 14, 23, 0) 260px
-  );
+  background-image:
+    radial-gradient(900px 420px at 85% -8%, rgba(88, 130, 255, 0.06), transparent 60%),
+    radial-gradient(700px 380px at 0% 0%, rgba(16, 185, 129, 0.05), transparent 55%);
 }
 
-/* Hairline elevated card surface */
+/* Elevated hairline card — layered, never heavy */
 .surface-card {
   background-color: var(--surface);
-  border: 1px solid var(--border-hairline);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.03),
-    0 8px 24px -18px rgba(15, 23, 42, 0.08);
-}
-
-html.dark .surface-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border-hairline);
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 12px 28px -18px rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
 }
 
 /* Quiet nested surface */
 .surface-subtle {
-  background-color: var(--surface-subtle);
-  border: 1px solid #eceef2;
+  background-color: var(--surface-2);
+  border: 1px solid var(--line);
 }
 
-html.dark .surface-subtle {
-  background-color: var(--surface-subtle);
-  border: 1px solid #1c2534;
+/* Inset well — inputs, mock chrome, chips */
+.surface-inset {
+  background-color: var(--surface-3);
+  border: 1px solid var(--line);
 }
 
-/* Primary action button — refined ink */
+/* Section eyebrow label */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  text-transform: none;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary,
+.btn-health,
+.btn-outline,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 0.8rem;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.12s ease,
+    opacity 0.16s ease;
+}
+
 .btn-primary {
-  background-color: #0f172a;
+  background-color: var(--ink);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
-  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+  box-shadow: var(--shadow-btn);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #1e293b;
-  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.28);
+  background-color: #1b2536;
+  box-shadow: 0 6px 18px -8px rgba(12, 20, 36, 0.5);
 }
 
-.btn-primary:active:not(:disabled) {
-  transform: translateY(0.5px);
+html.dark .btn-primary {
+  background-color: #f2f5f9;
+  color: #0c1424;
+}
+
+html.dark .btn-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.7);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-health:active:not(:disabled),
+.btn-outline:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn-primary:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 0 0 3px rgba(12, 20, 36, 0.18);
 }
 
-.btn-primary:disabled {
+.btn-primary:disabled,
+.btn-health:disabled,
+.btn-outline:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-html.dark .btn-primary {
-  background-color: #f8fafc;
-  color: #020617;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-html.dark .btn-primary:hover:not(:disabled) {
-  background-color: #e2e8f0;
-  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.55);
-}
-
-html.dark .btn-primary:focus-visible {
-  box-shadow: 0 0 0 3px rgba(248, 250, 252, 0.22);
-}
-
-/* Health action button — surgical emerald reserved for medical actions */
+/* Health action — surgical emerald, medical only */
 .btn-health {
-  background-color: #059669;
+  background-color: var(--health);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(5, 150, 105, 0.18);
-  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+  box-shadow: 0 1px 2px rgba(5, 150, 105, 0.22);
 }
 
 .btn-health:hover:not(:disabled) {
-  background-color: #047857;
-  box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.32);
-}
-
-.btn-health:active:not(:disabled) {
-  transform: translateY(0.5px);
+  background-color: var(--health-deep);
+  box-shadow: 0 6px 18px -8px rgba(5, 150, 105, 0.55);
 }
 
 .btn-health:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25);
 }
 
-.btn-health:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+/* Outline action */
+.btn-outline {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
 }
 
-/* Shared hairline form control */
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--surface-3);
+  border-color: var(--ink-3);
+}
+
+/* Ghost action */
+.btn-ghost {
+  background-color: transparent;
+  color: var(--ink-2);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--surface-3);
+  color: var(--ink);
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
 .field-input {
   width: 100%;
   border-radius: 0.75rem;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--line-strong);
   background-color: var(--surface);
-  padding: 0.65rem 0.875rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
+  padding: 0.68rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--ink);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .field-input::placeholder {
-  color: #94a3b8;
+  color: var(--ink-3);
 }
 
 .field-input:hover:not(:focus):not(:disabled) {
-  border-color: #bfc6d1;
+  border-color: #b9c1cf;
 }
 
 .field-input:focus {
   outline: none;
-  border-color: #0f172a;
-  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(12, 20, 36, 0.1);
 }
 
 .field-input:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  background-color: var(--surface-subtle);
+  background-color: var(--surface-3);
 }
 
 html.dark .field-input {
-  border-color: #263142;
-  background-color: var(--surface-subtle);
-  color: var(--ink);
-}
-
-html.dark .field-input::placeholder {
-  color: #64748b;
+  border-color: var(--line-strong);
+  background-color: var(--surface-2);
 }
 
 html.dark .field-input:hover:not(:focus):not(:disabled) {
-  border-color: #36455c;
+  border-color: #3a4761;
 }
 
 html.dark .field-input:focus {
-  border-color: #94a3b8;
-  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.14);
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(203, 213, 225, 0.14);
 }
 
-/* Tabular figures for national IDs, grades, dates, and numeric tables */
-.tabular-nums {
-  font-variant-numeric: tabular-nums lining-nums;
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
 }
+
+/* ============================================================
+   SEGMENTED TAB PILLS (dashboard nav + login tabs)
+   ============================================================ */
+.seg-track {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 0.9rem;
+  background-color: var(--surface-3);
+  border: 1px solid var(--line);
+}
+
+.seg-btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.seg-btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.seg-btn[aria-selected='true'],
+.seg-btn.is-active {
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(12, 20, 36, 0.08), 0 0 0 1px var(--line);
+}
+
+html.dark .seg-btn[aria-selected='true'],
+html.dark .seg-btn.is-active {
+  background-color: var(--surface-3);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--line-strong);
+}
+
+/* ============================================================
+   SIDEBAR NAV ITEM (dashboard shell)
+   ============================================================ */
+.nav-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: start;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background-color: var(--surface-3);
+  color: var(--ink);
+}
+
+.nav-item.is-active {
+  background-color: var(--nav-active);
+  color: var(--nav-active-text);
+  box-shadow: var(--shadow-btn);
+}
+
+.nav-item.is-active:hover {
+  background-color: var(--nav-active);
+  color: var(--nav-active-text);
+}
+
+.nav-item.is-health.is-active {
+  background-color: var(--health);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(5, 150, 105, 0.3);
+}
+
+html.dark .nav-item.is-health.is-active {
+  background-color: var(--health);
+  color: #ffffff;
+}
+
+/* Mobile pill active states (dashboard shell) */
+.pill-active {
+  background-color: var(--nav-active);
+  color: var(--nav-active-text);
+  border-color: transparent;
+}
+
+.pill-active-health {
+  background-color: var(--health);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 1rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.data-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--surface-2);
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+/* Premium skeleton sweep instead of flat pulse */
+.skel {
+  border-radius: 0.6rem;
+  background: linear-gradient(
+    100deg,
+    var(--surface-3) 30%,
+    var(--surface-2) 50%,
+    var(--surface-3) 70%
+  );
+  background-size: 200% 100%;
+  animation: skelSweep 1.6s ease-in-out infinite;
+}
+
+/* Divider */
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+
+/* Badge chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface-2);
+  padding: 0.2rem 0.55rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.chip-health {
+  border-color: var(--health-line);
+  background-color: var(--health-soft);
+  color: var(--health-deep);
+}
+
+.chip-emergency {
+  border-color: var(--emergency-line);
+  background-color: var(--emergency-soft);
+  color: var(--emergency-deep);
+}
+
+.chip-amber {
+  border-color: var(--amber-line);
+  background-color: var(--amber-soft);
+  color: var(--amber);
+}
+
+} /* end @layer components */
 
 .animate-rise {
-  animation: rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-tab-rise {
-  animation: tabRise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tabRise 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fill {
@@ -281,7 +563,8 @@ html.dark .field-input:focus {
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
   .animate-tab-rise,
-  .animate-fill {
+  .animate-fill,
+  .skel {
     animation: none;
   }
 }
@@ -302,17 +585,16 @@ html.dark .field-input:focus {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.6);
+  background: rgba(100, 116, 139, 0.65);
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
+  background: rgba(148, 163, 184, 0.32);
 }
 
-html.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
-}
-
+/* ============================================================
+   PRINT
+   ============================================================ */
 @media print {
   .no-print {
     display: none !important;
@@ -321,6 +603,12 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   body,
   .portal-backdrop {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0c1424 !important;
+    background-image: none !important;
+  }
+
+  .surface-card {
+    box-shadow: none !important;
+    border-color: #d7dbe3 !important;
   }
 }

@@ -45,7 +45,7 @@ export function SearchableCombobox({
     <div ref={ref} className="relative">
       <label
         htmlFor={inputId}
-        className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
+        className="field-label"
       >
         {label}
         {required && <span className="mr-1 text-[#e11d48] dark:text-rose-400">*</span>}
@@ -83,7 +83,7 @@ export function SearchableCombobox({
           }}
           tabIndex={-1}
           aria-label="عرض القائمة"
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200"
+          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-[var(--ink-2)] dark:hover:text-slate-200"
         >
           {isOpen ? <Search className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </button>
@@ -122,9 +122,9 @@ export function SearchableCombobox({
               );
             })
           ) : (
-            <div className="px-3 py-2.5 text-center text-xs text-slate-500 dark:text-slate-400">
+            <div className="px-3 py-2.5 text-center text-xs text-[var(--ink-2)]">
               سيتم حفظ القيمة المخصصة:{' '}
-              <span className="font-semibold text-slate-900 dark:text-slate-100">{search}</span>
+              <span className="font-semibold text-[var(--ink)]">{search}</span>
             </div>
           )}
         </div>

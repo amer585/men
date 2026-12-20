@@ -32,11 +32,11 @@ export function TabAnnouncements({ data }: { data: PortalData }) {
   if (data.announcements.length === 0) {
     return (
       <div className="surface-card flex flex-col items-center gap-2.5 rounded-2xl px-6 py-16 text-center">
-        <Bell className="h-8 w-8 text-slate-300 dark:text-slate-600" strokeWidth={1.5} />
-        <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <Bell className="h-8 w-8 text-[var(--ink-3)]" strokeWidth={1.5} />
+        <p className="text-sm font-semibold text-[var(--ink-2)]">
           لا توجد إعلانات حالياً
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-[var(--ink-2)]">
           ستصلك الإعلانات والتنبيهات المدرسية المهمة هنا فور نشرها.
         </p>
       </div>
@@ -54,7 +54,7 @@ export function TabAnnouncements({ data }: { data: PortalData }) {
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 dark:border-slate-800/80">
         <div>
           <h2 className="text-sm font-bold text-slate-950 dark:text-white">الإعلانات المدرسية</h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[var(--ink-2)]">
             <span className="tabular-nums font-semibold">{data.announcements.length}</span> إعلان
             {highCount > 0 ? (
               <>
@@ -72,7 +72,7 @@ export function TabAnnouncements({ data }: { data: PortalData }) {
               className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 filter === 'all'
                   ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-900 dark:text-white'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'
+                  : 'text-slate-500 hover:text-[var(--ink)]'
               }`}
             >
               الكل
@@ -83,7 +83,7 @@ export function TabAnnouncements({ data }: { data: PortalData }) {
               className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 filter === 'high'
                   ? 'bg-white text-rose-700 shadow-xs dark:bg-slate-900 dark:text-rose-400'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400'
+                  : 'text-slate-500 hover:text-[var(--ink)]'
               }`}
             >
               هام فقط
@@ -92,7 +92,7 @@ export function TabAnnouncements({ data }: { data: PortalData }) {
         )}
       </header>
 
-      <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+      <div className="divide-y divide-[var(--line)]">
         {visible.map((a) => {
           const cat = CATEGORY_CONFIG[a.category] || CATEGORY_CONFIG.general;
           const Icon = cat.icon;
@@ -133,7 +133,7 @@ export function TabAnnouncements({ data }: { data: PortalData }) {
                       {formatDate(a.created_at)}
                     </time>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
                     {a.content}
                   </p>
                 </div>

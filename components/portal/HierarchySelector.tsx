@@ -96,7 +96,7 @@ export function HierarchySelector({ requireSubject, onShow, loading }: Props) {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {districts.length > 1 && (
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 الإدارة التعليمية
               </span>
               <select
@@ -115,7 +115,7 @@ export function HierarchySelector({ requireSubject, onShow, loading }: Props) {
           )}
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="field-label">
               المدرسة
             </span>
             <select
@@ -139,7 +139,7 @@ export function HierarchySelector({ requireSubject, onShow, loading }: Props) {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="field-label">
               الصف الدراسي
             </span>
             <select
@@ -156,7 +156,7 @@ export function HierarchySelector({ requireSubject, onShow, loading }: Props) {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="field-label">
               الفصل
             </span>
             <select
@@ -178,7 +178,7 @@ export function HierarchySelector({ requireSubject, onShow, loading }: Props) {
 
           {requireSubject && (
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 المادة
               </span>
               <select

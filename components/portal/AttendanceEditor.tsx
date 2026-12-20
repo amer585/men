@@ -130,11 +130,11 @@ export function AttendanceEditor({ defaultDate }: { defaultDate?: string }) {
               <h3 className="text-sm font-bold text-slate-950 dark:text-white">
                 تسجيل الحضور اليومي (<span className="tabular-nums">{students.length}</span>)
               </h3>
-              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--ink-2)]">
                 <span>
                   {gradeLabel(gradeLevel)} · فصل {className}
                 </span>
-                <span className="text-slate-300 dark:text-slate-600">·</span>
+                <span className="text-[var(--ink-3)]">·</span>
                 <span className="tabular-nums text-emerald-700 dark:text-emerald-400">
                   {counts.present} حاضر
                 </span>
@@ -187,7 +187,7 @@ export function AttendanceEditor({ defaultDate }: { defaultDate?: string }) {
                   <th className="px-5 py-3">ملاحظة</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-[var(--line)]">
                 {students.map((s, idx) => (
                   <tr
                     key={s.ssn_encrypted}
@@ -255,8 +255,8 @@ export function AttendanceEditor({ defaultDate }: { defaultDate?: string }) {
 
       {!loading && students.length === 0 && (
         <div className="surface-card flex flex-col items-center gap-2 rounded-2xl px-6 py-12 text-center">
-          <ClipboardCheck className="h-7 w-7 text-slate-300 dark:text-slate-600" strokeWidth={1.5} />
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <ClipboardCheck className="h-7 w-7 text-[var(--ink-3)]" strokeWidth={1.5} />
+          <p className="text-xs font-medium text-[var(--ink-2)]">
             اختر المدرسة والصف والفصل ثم اضغط «عرض القائمة».
           </p>
         </div>

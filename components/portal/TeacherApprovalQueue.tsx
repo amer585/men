@@ -107,12 +107,12 @@ export function TeacherApprovalQueue() {
             <p className="text-sm font-semibold text-slate-900 dark:text-white">
               لا توجد حسابات بانتظار الاعتماد
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-[var(--ink-2)]">
               ستظهر هنا طلبات المعلّمين الجديدة المسجّلة عبر بوابة المعلّمين فور وصولها.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="divide-y divide-[var(--line)]">
             {pending.map((t) => (
               <div
                 key={t.id}
@@ -126,10 +126,10 @@ export function TeacherApprovalQueue() {
                     <p className="truncate text-sm font-semibold text-slate-950 dark:text-white">
                       {t.name}
                     </p>
-                    <p className="truncate font-mono text-xs text-slate-500 dark:text-slate-400" dir="ltr">
+                    <p className="truncate font-mono text-xs text-[var(--ink-2)]" dir="ltr">
                       {t.email}
                     </p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-2)]">
                       {t.subject && (
                         <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                           {t.subject}

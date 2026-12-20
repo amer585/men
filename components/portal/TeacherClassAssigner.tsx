@@ -105,7 +105,7 @@ export function TeacherClassAssigner() {
           <h2 className="text-sm font-bold text-slate-950 dark:text-white">
             تكليف معلّم بفصل ومادة
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[var(--ink-2)]">
             يمنح المعلّم صلاحية إدخال وتعديل الدرجات لهذا الفصل والمادة المحددة.
           </p>
         </header>
@@ -113,7 +113,7 @@ export function TeacherClassAssigner() {
         <form onSubmit={submit} className="space-y-4 p-5 md:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 معرّف المعلّم
               </span>
               <input
@@ -127,7 +127,7 @@ export function TeacherClassAssigner() {
               />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 الصف الدراسي
               </span>
               <select
@@ -143,7 +143,7 @@ export function TeacherClassAssigner() {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 الفصل
               </span>
               <input
@@ -156,7 +156,7 @@ export function TeacherClassAssigner() {
               />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="field-label">
                 المادة
               </span>
               <select
@@ -202,7 +202,7 @@ export function TeacherClassAssigner() {
             <RefreshCw className="h-5 w-5 animate-spin text-slate-400" strokeWidth={1.75} />
           </div>
         ) : assignments.length === 0 ? (
-          <p className="px-6 py-12 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="px-6 py-12 text-center text-xs text-[var(--ink-2)]">
             لا توجد تكليفات مسجّلة بعد.
           </p>
         ) : (
@@ -217,7 +217,7 @@ export function TeacherClassAssigner() {
                   <th className="px-5 py-3">المادة</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-[var(--line)]">
                 {assignments.map((a) => (
                   <tr
                     key={`${a.teacher_id}-${a.grade_level}-${a.class_name}-${a.subject_name}`}
@@ -228,11 +228,11 @@ export function TeacherClassAssigner() {
                     </td>
                     <td
                       dir="ltr"
-                      className="px-4 py-3 text-right font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400"
+                      className="px-4 py-3 text-right font-mono text-xs tabular-nums text-[var(--ink-2)]"
                     >
                       {a.teacher_id}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
+                    <td className="px-4 py-3 text-xs text-[var(--ink-2)]">
                       {GRADE_LABELS[a.grade_level] ?? a.grade_level}
                     </td>
                     <td className="px-4 py-3">
@@ -240,7 +240,7 @@ export function TeacherClassAssigner() {
                         {a.class_name}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <td className="px-5 py-3 text-xs font-semibold text-[var(--ink)]">
                       {a.subject_name}
                     </td>
                   </tr>

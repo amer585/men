@@ -88,7 +88,7 @@ export function RosterEditor() {
               <h3 className="text-sm font-bold text-slate-950 dark:text-white">
                 كشف درجات الفصل (<span className="tabular-nums">{students.length}</span>)
               </h3>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[var(--ink-2)]">
                 {gradeLabel(gradeLevel)} · فصل {className} · مادة {subject}
               </p>
             </div>
@@ -113,7 +113,7 @@ export function RosterEditor() {
                   <th className="w-36 px-5 py-3 text-center">درجة {subject}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tbody className="divide-y divide-[var(--line)]">
                 {students.map((s, idx) => (
                   <tr
                     key={s.ssn_encrypted}
@@ -127,7 +127,7 @@ export function RosterEditor() {
                     </td>
                     <td
                       dir="ltr"
-                      className="px-4 py-3 text-right font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400"
+                      className="px-4 py-3 text-right font-mono text-xs tabular-nums text-[var(--ink-2)]"
                     >
                       {s.ssn_encrypted}
                     </td>
@@ -153,8 +153,8 @@ export function RosterEditor() {
 
       {!loading && students.length === 0 && (
         <div className="surface-card flex flex-col items-center gap-2 rounded-2xl px-6 py-12 text-center">
-          <GraduationCap className="h-7 w-7 text-slate-300 dark:text-slate-600" strokeWidth={1.5} />
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <GraduationCap className="h-7 w-7 text-[var(--ink-3)]" strokeWidth={1.5} />
+          <p className="text-xs font-medium text-[var(--ink-2)]">
             اختر المدرسة والصف والفصل والمادة ثم اضغط «عرض القائمة».
           </p>
         </div>

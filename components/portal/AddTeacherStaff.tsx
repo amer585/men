@@ -46,7 +46,7 @@ export function AddTeacherStaff() {
         <h2 className="text-sm font-bold text-slate-950 dark:text-white">
           إضافة معلّم جديد
         </h2>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-0.5 text-xs text-[var(--ink-2)]">
           متاح لمدير المدرسة فقط. يُنشأ الحساب ضمن نفس مدرستك تلقائيًا.
         </p>
       </header>
@@ -54,7 +54,7 @@ export function AddTeacherStaff() {
       <form onSubmit={submit} className="space-y-4 p-5 md:p-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="field-label">
               اسم المستخدم *
             </span>
             <input
@@ -67,7 +67,7 @@ export function AddTeacherStaff() {
             />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="field-label">
               كلمة المرور *
             </span>
             <input
@@ -83,7 +83,7 @@ export function AddTeacherStaff() {
         </div>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الاسم المعروض (اختياري)
           </span>
           <input

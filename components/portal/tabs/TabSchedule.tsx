@@ -29,11 +29,11 @@ export function TabSchedule({ data }: { data: PortalData }) {
   if (days.length === 0) {
     return (
       <div className="surface-card flex flex-col items-center gap-2.5 rounded-2xl px-6 py-16 text-center">
-        <CalendarX className="h-8 w-8 text-slate-300 dark:text-slate-600" strokeWidth={1.5} />
-        <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <CalendarX className="h-8 w-8 text-[var(--ink-3)]" strokeWidth={1.5} />
+        <p className="text-sm font-semibold text-[var(--ink-2)]">
           لا يوجد جدول دراسي متاح حالياً
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-[var(--ink-2)]">
           سيظهر جدول الحصص الأسبوعية هنا فور اعتماده من المدرسة.
         </p>
       </div>
@@ -56,7 +56,7 @@ export function TabSchedule({ data }: { data: PortalData }) {
       <header className="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800/80">
         <div>
           <h2 className="text-sm font-bold text-slate-950 dark:text-white">الجدول الدراسي الأسبوعي</h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[var(--ink-2)]">
             <span className="tabular-nums font-semibold">{allPeriods.length}</span> حصص يومياً على مدار{' '}
             <span className="tabular-nums font-semibold">{days.length}</span> أيام
           </p>
@@ -80,7 +80,7 @@ export function TabSchedule({ data }: { data: PortalData }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <tbody className="divide-y divide-[var(--line)]">
             {allPeriods.map((period) => {
               const firstItem = days.map((d) => lookup[`${d}-${period}`]).find(Boolean);
               return (
@@ -118,11 +118,11 @@ export function TabSchedule({ data }: { data: PortalData }) {
                             className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${subjectDot(item.subject_name)}`}
                           />
                           <div className="min-w-0">
-                            <div className="text-xs font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                            <div className="text-xs font-semibold leading-snug text-[var(--ink)]">
                               {item.subject_name}
                             </div>
                             {item.teacher_name && (
-                              <div className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
+                              <div className="mt-0.5 truncate text-[11px] text-[var(--ink-2)]">
                                 {item.teacher_name}
                               </div>
                             )}

@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Cairo } from 'next/font/google';
+import { IBM_Plex_Sans_Arabic, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 
-const cairo = Cairo({
+const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-cairo',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-plex-arabic',
+  display: 'swap',
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-mono',
   display: 'swap',
 });
 
@@ -21,7 +28,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f8fa' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f6f9' },
     { media: '(prefers-color-scheme: dark)', color: '#0a0e17' },
   ],
 };
@@ -42,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${cairo.variable} font-sans antialiased min-h-screen bg-[#f7f8fa] text-slate-900 selection:bg-slate-900 selection:text-white transition-colors duration-200 dark:bg-[#0a0e17] dark:text-slate-50 dark:selection:bg-slate-100 dark:selection:text-slate-950`}
+        className={`${plexArabic.variable} ${plexMono.variable} font-sans antialiased min-h-screen bg-[#f4f6f9] text-[#0c1424] selection:bg-[#0c1424] selection:text-white transition-colors duration-200 dark:bg-[#0a0e17] dark:text-[#f2f5f9] dark:selection:bg-slate-100 dark:selection:text-slate-950`}
         suppressHydrationWarning
       >
         {children}

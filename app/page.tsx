@@ -120,6 +120,30 @@ export default function HomePage() {
     }
   }, [view]);
 
+  // Footer deep links: land on the public view, then scroll / open the right login tab.
+  useEffect(() => {
+    function handleHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash) return;
+      if (hash.startsWith('login-')) {
+        const tab = hash.replace('login-', '') as LoginTab;
+        if (tab === 'student' || tab === 'teacher' || tab === 'staff') {
+          openLogin(tab);
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+        return;
+      }
+      setView('landing');
+      window.history.replaceState(null, '', window.location.pathname);
+      window.setTimeout(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function openLogin(tab: LoginTab = 'student') {
     setLoginTab(tab);
     setView('login');
@@ -228,7 +252,14 @@ export default function HomePage() {
       />
     );
   } else if (view === 'student' && student) {
-    body = <StudentDashboard student={student} onLogout={logoutStudent} />;
+    body = (
+      <StudentDashboard
+        student={student}
+        onLogout={logoutStudent}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+      />
+    );
   } else if (view === 'teacher-register') {
     body = (
       <TeacherRegister
@@ -237,7 +268,14 @@ export default function HomePage() {
       />
     );
   } else if (view === 'teacher' && teacher) {
-    body = <TeacherDashboard account={teacher} onLogout={logoutTeacher} />;
+    body = (
+      <TeacherDashboard
+        account={teacher}
+        onLogout={logoutTeacher}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+      />
+    );
   } else if (view === 'admin-register') {
     body = (
       <AdminRegister
@@ -246,43 +284,52 @@ export default function HomePage() {
       />
     );
   } else if (view === 'staff' && staff) {
-    body = <StaffDashboard user={staff} onLogout={logoutStaff} />;
+    body = (
+      <StaffDashboard
+        user={staff}
+        onLogout={logoutStaff}
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+      />
+    );
   } else {
     body = <Hero onLogin={() => openLogin('student')} />;
   }
 
+  // Dashboards render their own app shell (sidebar + topbar).
+  const isDashboardView = view === 'student' || view === 'teacher' || view === 'staff';
+
   return (
     <div className="portal-backdrop flex min-h-screen flex-col">
-      <Header
-        view={view}
-        theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-        onHome={() =>
-          student
-            ? setView('student')
-            : teacher
-              ? setView('teacher')
-              : staff
-                ? setView('staff')
-                : setView('landing')
+      {!isDashboardView && (
+        <Header
+          view={view}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+          onHome={() =>
+            student
+              ? setView('student')
+              : teacher
+                ? setView('teacher')
+                : staff
+                  ? setView('staff')
+                  : setView('landing')
+          }
+          onLogin={() => openLogin('student')}
+          identity={identity}
+          roleBadge={roleBadge}
+        />
+      )}
+      <main
+        className={
+          isDashboardView
+            ? 'flex-1'
+            : 'mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-10'
         }
-        onLogin={() => openLogin('student')}
-        onLogout={
-          view === 'teacher'
-            ? logoutTeacher
-            : view === 'staff'
-              ? logoutStaff
-              : view === 'student'
-                ? logoutStudent
-                : undefined
-        }
-        identity={identity}
-        roleBadge={roleBadge}
-      />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-10">
+      >
         {body}
       </main>
-      <Footer />
+      {!isDashboardView && <Footer />}
     </div>
   );
 }

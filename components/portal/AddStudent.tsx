@@ -70,7 +70,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
     <form onSubmit={submit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block sm:col-span-2">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الرقم القومي للطالب (14 رقمًا) *
           </span>
           <input
@@ -85,7 +85,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
         </label>
 
         <label className="block sm:col-span-2">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الاسم الكامل *
           </span>
           <input
@@ -99,7 +99,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             النوع
           </span>
           <select value={gender} onChange={(e) => setGender(e.target.value)} className="field-input">
@@ -109,7 +109,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الفصل
           </span>
           <input
@@ -122,7 +122,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الصف الدراسي
           </span>
           <select
@@ -139,7 +139,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             كود المحافظة
           </span>
           <input
@@ -153,7 +153,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الإدارة التعليمية
           </span>
           <input
@@ -166,7 +166,7 @@ export function AddStudent({ defaults, onSaved }: { defaults?: Defaults; onSaved
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             المدرسة
           </span>
           <input

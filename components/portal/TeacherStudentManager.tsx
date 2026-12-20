@@ -75,7 +75,7 @@ export function TeacherStudentManager({ onRosterChange, onRosterData }: Props) {
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 dark:border-slate-800/80 md:px-6">
         <div>
           <h2 className="text-sm font-bold text-slate-950 dark:text-white">إدارة الطلاب والدرجات</h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-[var(--ink-2)]">
             استورد طلاباً من قاعدة البيانات أو أضف سجلات جديدة وتابع درجاتهم وحضورهم.
           </p>
         </div>
@@ -94,7 +94,7 @@ export function TeacherStudentManager({ onRosterChange, onRosterData }: Props) {
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                 tab === key
                   ? 'bg-white text-slate-950 shadow-xs dark:bg-slate-900 dark:text-white'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                  : 'text-slate-500 hover:text-[var(--ink)] dark:hover:text-slate-200'
               }`}
             >
               <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -157,11 +157,11 @@ function RosterTab({
   if (roster.length === 0) {
     return (
       <div className="px-6 py-14 text-center">
-        <Users className="mx-auto mb-2.5 h-7 w-7 text-slate-300 dark:text-slate-600" strokeWidth={1.5} />
-        <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+        <Users className="mx-auto mb-2.5 h-7 w-7 text-[var(--ink-3)]" strokeWidth={1.5} />
+        <p className="text-sm font-semibold text-[var(--ink)]">
           لا يوجد طلاب في قائمتك بعد
         </p>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-xs text-[var(--ink-2)]">
           استخدم تبويب «استيراد» للبحث عن طالب أو «إضافة طالب» لإنشاء سجل جديد.
         </p>
       </div>
@@ -169,7 +169,7 @@ function RosterTab({
   }
 
   return (
-    <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+    <div className="divide-y divide-[var(--line)]">
       {roster.map((s) => {
         const isOpen = openId === s.student_id;
         return (
@@ -193,7 +193,7 @@ function RosterTab({
                   </span>
                   <span
                     dir="ltr"
-                    className="block font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400"
+                    className="block font-mono text-[11px] tabular-nums text-[var(--ink-2)]"
                   >
                     {s.student_id}
                   </span>
@@ -210,7 +210,7 @@ function RosterTab({
                   </span>
                 )}
                 {s.school_name && (
-                  <span className="hidden rounded-md px-1.5 py-0.5 text-slate-500 dark:text-slate-400 sm:inline">
+                  <span className="hidden rounded-md px-1.5 py-0.5 text-[var(--ink-2)] sm:inline">
                     {s.school_name}
                   </span>
                 )}
@@ -414,7 +414,7 @@ function StudentDetailPanel({
                 key={g.subject_name}
                 className="flex items-center justify-between px-3 py-1.5 text-xs"
               >
-                <span className="text-slate-700 dark:text-slate-300">{g.subject_name}</span>
+                <span className="text-[var(--ink-2)]">{g.subject_name}</span>
                 <span className="font-mono font-semibold tabular-nums text-slate-950 dark:text-white">
                   {g.grade_value}
                 </span>
@@ -588,14 +588,14 @@ function ImportTab({
       </form>
 
       {hits && (
-        <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="overflow-hidden rounded-xl border border-[var(--line)]">
           <div className="border-b border-slate-100 bg-slate-50/80 px-4 py-2.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
             {hits.length} نتيجة مطابقة
           </div>
           {hits.length === 0 ? (
             <p className="px-4 py-8 text-center text-xs text-slate-500">لا توجد نتائج مطابقة لبحثك.</p>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div className="divide-y divide-[var(--line)]">
               {hits.map((h) => (
                 <div
                   key={h.student_id}
@@ -605,7 +605,7 @@ function ImportTab({
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                       {h.student_name_ar || 'بدون اسم'}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-xs text-[var(--ink-2)]">
                       <span dir="ltr" className="font-mono tabular-nums">
                         {h.student_id}
                       </span>{' '}
@@ -694,7 +694,7 @@ function AddTab({
     <form onSubmit={submit} className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             اسم الطالب *
           </span>
           <input
@@ -707,7 +707,7 @@ function AddTab({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الصف الدراسي
           </span>
           <select value={grade} onChange={(e) => setGrade(Number(e.target.value))} className="field-input">
@@ -719,7 +719,7 @@ function AddTab({
           </select>
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الفصل
           </span>
           <input
@@ -731,7 +731,7 @@ function AddTab({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             المدرسة
           </span>
           <input
@@ -743,7 +743,7 @@ function AddTab({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الإدارة التعليمية
           </span>
           <input
@@ -755,7 +755,7 @@ function AddTab({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             النوع (اختياري)
           </span>
           <select
@@ -769,7 +769,7 @@ function AddTab({
           </select>
         </label>
         <label className="block md:col-span-2">
-          <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span className="field-label">
             الرقم القومي (14 رقمًا — اتركه فارغًا للتوليد التلقائي)
           </span>
           <input

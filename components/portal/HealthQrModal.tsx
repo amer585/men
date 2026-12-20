@@ -77,14 +77,14 @@ export function HealthQrModal({
             <HeartPulse className="h-3.5 w-3.5" />
             <span>جواز السفر الصحي · صحة لينك</span>
           </div>
-          <h3 id={titleId} className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          <h3 id={titleId} className="text-lg font-bold tracking-tight text-[var(--ink)]">
             {studentName}
           </h3>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-xs text-[var(--ink-2)]">
             <span>{gradeLabel(grade)}</span>
             {bloodType ? (
               <>
-                <span className="mx-1.5 text-slate-300 dark:text-slate-600">·</span>
+                <span className="mx-1.5 text-[var(--ink-3)]">·</span>
                 <span>فصيلة الدم: </span>
                 <span
                   dir="ltr"
@@ -115,7 +115,7 @@ export function HealthQrModal({
           </div>
         </div>
 
-        <p className="mt-4 text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+        <p className="mt-4 text-center text-xs leading-relaxed text-[var(--ink-2)]">
           يمسح المسعفون أو طبيب المدرسة هذا الرمز للوصول الفوري إلى فصيلة الدم والحساسية وجهات اتصال الطوارئ.
         </p>
 
@@ -128,7 +128,7 @@ export function HealthQrModal({
             {copied ? (
               <Check className="h-3.5 w-3.5 text-[#059669] dark:text-emerald-400" />
             ) : (
-              <Copy className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+              <Copy className="h-3.5 w-3.5 text-[var(--ink-2)]" />
             )}
             <span>{copied ? 'تم النسخ' : 'نسخ الرابط'}</span>
           </button>
@@ -137,7 +137,7 @@ export function HealthQrModal({
             onClick={() => window.print()}
             className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#e6e8ec] bg-white px-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1f2937] dark:bg-[#0d121c] dark:text-slate-200 dark:hover:bg-[#182030]"
           >
-            <Printer className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+            <Printer className="h-3.5 w-3.5 text-[var(--ink-2)]" />
             <span>طباعة</span>
           </button>
           <a

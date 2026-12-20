@@ -117,11 +117,11 @@ export function TabAttendance({ data }: { data: PortalData }) {
             </span>
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">نسبة الحضور الكلية</p>
+            <p className="text-xs font-medium text-[var(--ink-2)]">نسبة الحضور الكلية</p>
             <p className="mt-1 text-lg font-bold text-slate-950 dark:text-white">
               {s.percentage >= 90 ? 'التزام ممتاز' : s.percentage >= 75 ? 'التزام جيد' : 'يحتاج متابعة'}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-[var(--ink-2)]">
               من إجمالي <span className="tabular-nums font-semibold">{s.total}</span> يوم دراسي مسجّل
             </p>
           </div>
@@ -142,7 +142,7 @@ export function TabAttendance({ data }: { data: PortalData }) {
               />
               <div>
                 <p className="text-sm font-bold text-slate-950 dark:text-white">حد الغياب المسموح</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--ink-2)]">
                   <span className="tabular-nums font-semibold">{limit.used}</span> من{' '}
                   <span className="tabular-nums">{limit.limit}</span> يوم بدون عذر
                 </p>
@@ -159,7 +159,7 @@ export function TabAttendance({ data }: { data: PortalData }) {
             </span>
           </div>
 
-          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
             <div
               className={`animate-fill h-full rounded-full ${
                 highAbsence ? 'bg-rose-600 dark:bg-rose-500' : 'bg-slate-900 dark:bg-slate-100'
@@ -180,7 +180,7 @@ export function TabAttendance({ data }: { data: PortalData }) {
       <section className="surface-card grid grid-cols-2 divide-y divide-slate-100 overflow-hidden rounded-2xl dark:divide-slate-800/80 sm:grid-cols-4 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
         {summary.map((item) => (
           <div key={item.key} className="px-5 py-4 text-center">
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-2)]">
               <span className={`h-2 w-2 rounded-full ${item.dot}`} />
               <span>{item.label}</span>
             </div>
@@ -195,10 +195,10 @@ export function TabAttendance({ data }: { data: PortalData }) {
       {monthEntries.length > 0 && (
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <h2 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <h2 className="text-xs font-semibold text-[var(--ink-2)]">
               التقويم الشهري
             </h2>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--ink-2)]">
               {Object.entries(STATUS_CONFIG).map(([key, cfg]) => (
                 <span key={key} className="inline-flex items-center gap-1.5">
                   <span className={`h-2 w-2 rounded-full ${cfg.dot}`} />
@@ -276,11 +276,11 @@ export function TabAttendance({ data }: { data: PortalData }) {
         </header>
 
         {data.attendance.length === 0 ? (
-          <div className="px-6 py-12 text-center text-xs text-slate-500 dark:text-slate-400">
+          <div className="px-6 py-12 text-center text-xs text-[var(--ink-2)]">
             لا توجد سجلات حضور حتى الآن.
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="divide-y divide-[var(--line)]">
             {data.attendance.slice(0, 20).map((a, i) => {
               const cfg = STATUS_CONFIG[String(a.status).toLowerCase()] || STATUS_CONFIG.present;
               const Icon = cfg.icon;
@@ -296,7 +296,7 @@ export function TabAttendance({ data }: { data: PortalData }) {
                         {formatDate(a.date)}
                       </p>
                       {a.note && (
-                        <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                        <p className="truncate text-xs text-[var(--ink-2)]">
                           {a.note}
                         </p>
                       )}

@@ -129,21 +129,21 @@ function PassportSkeleton() {
       <div className="surface-card rounded-2xl p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2.5">
-            <div className="h-6 w-52 rounded-lg bg-slate-200 dark:bg-slate-800" />
+            <div className="h-6 w-52 rounded-lg bg-[var(--surface-3)]" />
             <div className="flex gap-2">
-              <div className="h-5 w-28 rounded-md bg-slate-100 dark:bg-slate-800/70" />
-              <div className="h-5 w-36 rounded-md bg-slate-100 dark:bg-slate-800/70" />
+              <div className="h-5 w-28 rounded-md bg-[var(--surface-3)]" />
+              <div className="h-5 w-36 rounded-md bg-[var(--surface-3)]" />
             </div>
           </div>
-          <div className="h-16 w-24 rounded-2xl bg-slate-100 dark:bg-slate-800/80" />
+          <div className="h-16 w-24 rounded-2xl bg-[var(--surface-3)]" />
         </div>
       </div>
-      <div className="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800/60" />
+      <div className="h-14 rounded-2xl bg-[var(--surface-3)]" />
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
-          <div className="surface-card h-36 rounded-2xl bg-slate-50/70 dark:bg-slate-900" />
-          <div className="surface-card h-36 rounded-2xl bg-slate-50/70 dark:bg-slate-900" />
-          <div className="surface-card h-36 rounded-2xl bg-slate-50/70 dark:bg-slate-900" />
+          <div className="surface-card h-36 rounded-2xl bg-[var(--surface-2)]" />
+          <div className="surface-card h-36 rounded-2xl bg-[var(--surface-2)]" />
+          <div className="surface-card h-36 rounded-2xl bg-[var(--surface-2)]" />
         </div>
         <div className="surface-card h-56 rounded-2xl bg-slate-50/70 lg:col-span-4 dark:bg-slate-900" />
       </div>
@@ -467,10 +467,10 @@ export function MedicalLookupPanel({
               <HeartPulse className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              <h2 className="text-base font-bold tracking-tight text-[var(--ink)]">
                 السجل الطبي للطالب
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[var(--ink-2)]">
                 ابحث بالرقم القومي للطالب (14 رقمًا) لعرض بطاقته الصحية ورمز QR أو تحديثها مباشرة.
               </p>
             </div>
@@ -538,7 +538,7 @@ export function MedicalLookupPanel({
         {quickStudents.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-4 dark:border-slate-800/80">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink-2)]">
                 <Users className="h-3.5 w-3.5" />
                 <span>طلابك للوصول السريع</span>
               </span>
@@ -599,10 +599,10 @@ export function MedicalLookupPanel({
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
             <IdCard className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-slate-50">
+          <h3 className="text-base font-bold text-[var(--ink)]">
             ابحث عن البطاقة الطبية لأي طالب
           </h3>
-          <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-[var(--ink-2)]">
             أدخل الرقم القومي للطالب (14 رقمًا) لعرض ملفه الطبي أو إنشاء ملف جديد.
           </p>
           <div className="mx-auto mt-7 grid max-w-xl gap-3 text-right sm:grid-cols-3">
@@ -618,10 +618,10 @@ export function MedicalLookupPanel({
                 <span className="font-mono text-[11px] font-semibold text-emerald-600 tabular-nums dark:text-emerald-400">
                   {item.step}
                 </span>
-                <p className="mt-1 text-xs font-bold text-slate-900 dark:text-slate-100">
+                <p className="mt-1 text-xs font-bold text-[var(--ink)]">
                   {item.label}
                 </p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--ink-2)]">
                   {item.desc}
                 </p>
               </div>
@@ -637,7 +637,7 @@ export function MedicalLookupPanel({
             <UserPlus className="h-6 w-6" />
           </div>
           <div className="mx-auto mb-3 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 dark:border-slate-800 dark:bg-slate-800/70">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-medium text-[var(--ink-2)]">
               الرقم القومي:
             </span>
             <code
@@ -647,10 +647,10 @@ export function MedicalLookupPanel({
               {searchedId}
             </code>
           </div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">
+          <h3 className="text-lg font-bold text-[var(--ink)]">
             لا يوجد ملف طبي مسجل لهذا الطالب بعد
           </h3>
-          <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-500 dark:text-slate-400">
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-[var(--ink-2)]">
             {readOnly
               ? 'يمكن للمعلّم أو إدارة المدرسة إنشاء الملف الطبي لهذا الطالب وتوليد رمز QR للطوارئ.'
               : 'يمكنك إنشاء ملف طبي متكامل الآن وربطه مباشرة بهذا الرقم القومي لإصدار جواز السفر الصحي QR.'}
@@ -687,7 +687,7 @@ export function MedicalLookupPanel({
                 <HeartPulse className="h-3.5 w-3.5" />
                 <span>{formMode === 'create' ? 'ملف طبي جديد' : 'تحديث السجل الطبي'}</span>
               </span>
-              <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-50">
+              <h3 className="mt-1 text-lg font-bold text-[var(--ink)]">
                 {formMode === 'create'
                   ? 'إنشاء الملف الطبي للطالب'
                   : `تعديل ملف ${getFullName(bundle?.student)}`}
@@ -709,12 +709,12 @@ export function MedicalLookupPanel({
           <form onSubmit={handleSaveRecord} className="space-y-7">
             {/* Section 1: Basic Student Info */}
             <div className="space-y-4">
-              <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <h4 className="text-xs font-bold text-[var(--ink-2)]">
                 1. بيانات الطالب الأساسية
               </h4>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block sm:col-span-2">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     اسم الطالب بالكامل <span className="text-rose-500">*</span>
                   </span>
                   <input
@@ -728,7 +728,7 @@ export function MedicalLookupPanel({
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     الرقم القومي / التعريفي <span className="text-rose-500">*</span>
                   </span>
                   <input
@@ -745,7 +745,7 @@ export function MedicalLookupPanel({
 
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <span className="field-label">
                       الصف الدراسي
                     </span>
                     <select
@@ -762,7 +762,7 @@ export function MedicalLookupPanel({
                   </label>
 
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <span className="field-label">
                       تاريخ الميلاد
                     </span>
                     <input
@@ -779,12 +779,12 @@ export function MedicalLookupPanel({
 
             {/* Section 2: Medical Details */}
             <div className="space-y-4 border-t border-slate-100 pt-6 dark:border-slate-800">
-              <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <h4 className="text-xs font-bold text-[var(--ink-2)]">
                 2. البيانات الطبية والتنبيهات
               </h4>
 
               <div>
-                <span className="mb-2 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <span className="field-label">
                   فصيلة الدم <span className="text-rose-500">*</span>
                 </span>
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
@@ -834,7 +834,7 @@ export function MedicalLookupPanel({
               </div>
 
               <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <span className="field-label">
                   تعليمات الإسعاف الأولي والطوارئ
                 </span>
                 <textarea
@@ -849,12 +849,12 @@ export function MedicalLookupPanel({
 
             {/* Section 3: Primary Emergency Contact */}
             <div className="space-y-4 border-t border-slate-100 pt-6 dark:border-slate-800">
-              <h4 className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <h4 className="text-xs font-bold text-[var(--ink-2)]">
                 3. جهة اتصال الطوارئ الأساسية
               </h4>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     اسم جهة الاتصال <span className="text-rose-500">*</span>
                   </span>
                   <input
@@ -868,7 +868,7 @@ export function MedicalLookupPanel({
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     صلة القرابة
                   </span>
                   <select
@@ -885,7 +885,7 @@ export function MedicalLookupPanel({
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     رقم الهاتف الأساسي <span className="text-rose-500">*</span>
                   </span>
                   <input
@@ -900,7 +900,7 @@ export function MedicalLookupPanel({
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="field-label">
                     رقم هاتف بديل (اختياري)
                   </span>
                   <input
@@ -955,31 +955,31 @@ export function MedicalLookupPanel({
       {!loading && bundle && !formMode && (
         <div className="animate-rise space-y-4">
           {/* Passport Header */}
-          <section className="surface-card rounded-2xl p-5 md:p-6">
+          <section className="surface-card rounded-3xl p-5 md:p-7">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
+                  <span className="chip chip-health">
                     <HeartPulse className="h-3 w-3" />
                     <span>جواز سفر صحي مفعّل</span>
                   </span>
                   {bundle.student.grade_level && (
-                    <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="chip">
                       {gradeLabel(bundle.student.grade_level)}
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-2.5 truncate text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+                <h3 className="mt-3 truncate text-[26px] font-bold leading-tight text-[var(--ink)]">
                   {getFullName(bundle.student)}
                 </h3>
 
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--ink-2)]">
                   <button
                     type="button"
                     onClick={() => void handleCopyId(bundle.student.student_id_number)}
                     title="نسخ الرقم القومي"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50/70 px-2.5 py-1 transition hover:border-slate-300 hover:text-slate-800 dark:border-slate-800 dark:bg-slate-800/60 dark:hover:text-slate-200"
+                    className="chip gap-1.5 px-2.5 py-1 transition hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
                   >
                     <IdCard className="h-3.5 w-3.5 text-slate-400" />
                     <span dir="ltr" className="font-mono font-semibold tabular-nums">
@@ -1004,14 +1004,14 @@ export function MedicalLookupPanel({
               </div>
 
               <div className="flex items-center gap-3 self-start sm:self-center">
-                <div className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-2.5 text-center dark:border-rose-500/30 dark:bg-rose-500/10">
-                  <span className="flex items-center justify-center gap-1 text-[10px] font-semibold text-rose-700 dark:text-rose-300">
-                    <Droplets className="h-3 w-3" />
+                <div className="rounded-2xl border-2 border-[var(--emergency-line)] bg-[var(--emergency-soft)] px-6 py-3.5 text-center">
+                  <span className="flex items-center justify-center gap-1 text-[10.5px] font-bold text-[var(--emergency-deep)]">
+                    <Droplets className="h-3.5 w-3.5" strokeWidth={2.4} />
                     فصيلة الدم
                   </span>
                   <p
                     dir="ltr"
-                    className="mt-0.5 font-mono text-2xl font-bold tracking-tight text-rose-700 tabular-nums dark:text-rose-300"
+                    className="mt-1 font-mono text-[30px] font-bold leading-none text-[var(--emergency-deep)] tabular-nums"
                   >
                     {med?.blood_type || '—'}
                   </p>
@@ -1021,7 +1021,7 @@ export function MedicalLookupPanel({
                   <button
                     type="button"
                     onClick={openEditForm}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                    className="btn-outline h-11 rounded-xl px-4 text-xs"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     <span>تعديل السجل</span>
@@ -1033,15 +1033,15 @@ export function MedicalLookupPanel({
 
           {/* Alert Banner */}
           {hasAllergies || hasChronic ? (
-            <section className="flex items-start gap-3.5 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 dark:border-rose-500/30 dark:bg-rose-500/10">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-white">
+            <section className="flex items-start gap-3.5 rounded-2xl border border-[var(--emergency-line)] bg-[var(--emergency-soft)] px-5 py-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--emergency)] text-white shadow-[0_4px_12px_-4px_rgba(225,29,72,0.5)]">
                 <AlertTriangle className="h-4.5 w-4.5" />
               </span>
               <div className="min-w-0">
-                <h4 className="text-sm font-bold text-rose-900 dark:text-rose-200">
+                <h4 className="text-sm font-bold text-[var(--emergency-deep)]">
                   تنبيه طبي حرج مسجّل لهذا الطالب
                 </h4>
-                <div className="mt-1 space-y-0.5 text-xs leading-relaxed text-rose-800 dark:text-rose-300">
+                <div className="mt-1 space-y-0.5 text-[13px] leading-relaxed text-[var(--ink-2)]">
                   {hasAllergies && (
                     <p>
                       <span className="font-bold">الحساسية:</span>{' '}
@@ -1070,7 +1070,7 @@ export function MedicalLookupPanel({
           <div className="grid gap-4 lg:grid-cols-12">
             <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
               <div className="surface-card flex flex-col rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-2)]">
                   <HeartPulse
                     className={`h-4 w-4 ${hasChronic ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}
                   />
@@ -1079,7 +1079,7 @@ export function MedicalLookupPanel({
                 <p
                   className={`mt-3 text-sm font-bold leading-relaxed ${
                     hasChronic
-                      ? 'text-slate-900 dark:text-slate-50'
+                      ? 'text-[var(--ink)]'
                       : 'text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
@@ -1088,23 +1088,23 @@ export function MedicalLookupPanel({
               </div>
 
               <div className="surface-card flex flex-col rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-2)]">
                   <Pill
-                    className={`h-4 w-4 ${hasMeds ? 'text-slate-900 dark:text-slate-200' : 'text-slate-400'}`}
+                    className={`h-4 w-4 ${hasMeds ? 'text-[var(--ink)]' : 'text-slate-400'}`}
                   />
                   <span>الأدوية الحالية</span>
                 </div>
-                <p className="mt-3 text-sm font-bold leading-relaxed text-slate-900 dark:text-slate-50">
+                <p className="mt-3 text-sm font-bold leading-relaxed text-[var(--ink)]">
                   {formatMedicalValue(med?.current_medications)}
                 </p>
               </div>
 
               <div className="surface-card flex flex-col rounded-2xl p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-2)]">
                   <FileText className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   <span>تعليمات الإسعاف الأولي</span>
                 </div>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-slate-800 dark:text-slate-200">
+                <p className="mt-3 text-sm font-medium leading-relaxed text-[var(--ink)]">
                   {med?.special_instructions?.trim() ||
                     'تطبيق الإسعافات الأولية القياسية وإبلاغ ولي الأمر فوراً.'}
                 </p>
@@ -1154,7 +1154,7 @@ export function MedicalLookupPanel({
           <section className="surface-card rounded-2xl p-5 md:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold text-slate-900 dark:text-slate-50">
+                <h4 className="text-sm font-bold text-[var(--ink)]">
                   جهات اتصال الطوارئ
                 </h4>
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums dark:bg-slate-800 dark:text-slate-300">
@@ -1263,10 +1263,10 @@ export function MedicalLookupPanel({
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-50">
+                          <p className="truncate text-sm font-bold text-[var(--ink)]">
                             {c.contact_name}
                           </p>
-                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                          <p className="mt-0.5 text-xs text-[var(--ink-2)]">
                             {c.relationship_to_student}
                           </p>
                         </div>
