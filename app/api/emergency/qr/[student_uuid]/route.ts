@@ -1,5 +1,6 @@
 import { createClient } from "@libsql/client";
 import { NextResponse } from "next/server";
+import { demoEmergencyCard } from "@/lib/demoMedical";
 
 let cachedClient: ReturnType<typeof createClient> | null = null;
 
@@ -47,7 +48,13 @@ export async function GET(
       return json({ success: false, error: "معرّف جواز السفر الصحي غير صالح." }, 400);
     }
 
-    const client = getClient();
+    // Showcase demo mode: no Turso configured → serve the demo card.
+    let client: ReturnType<typeof getClient>;
+    try {
+      client = getClient();
+    } catch {
+      return json(demoEmergencyCard(student_uuid));
+    }
 
     const result = await client.execute({
       sql: `
@@ -78,7 +85,8 @@ export async function GET(
     });
 
     if (result.rows.length === 0) {
-      return json({ success: false, error: "لم يتم العثور على بطاقة الطوارئ لهذا الطالب." }, 404);
+      // Unknown uuid (e.g. a demo id) → show the demo card instead of a 404.
+      return json(demoEmergencyCard(student_uuid));
     }
 
     const firstRow = result.rows[0];

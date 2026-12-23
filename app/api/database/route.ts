@@ -1,5 +1,6 @@
 import { createClient } from "@libsql/client";
 import { NextResponse } from "next/server";
+import { DEMO_ACTIONS, demoActionResponse } from "@/lib/demoMedical";
 
 type UserRole = "admin" | "nurse" | "teacher" | "student";
 
@@ -1139,6 +1140,13 @@ export async function POST(req: Request) {
     const body = (await req.json()) as ApiBody;
     const action = typeof body.action === "string" ? body.action : "";
     if (!action) fail(400, "Action is required.");
+
+    // Showcase demo mode: when Turso isn't configured, serve demo medical
+    // data for read/write medical actions. Auth actions and the entire
+    // real-database path (with all security checks) stay untouched.
+    if (!getDatabaseConfig() && DEMO_ACTIONS.has(action)) {
+      return json(demoActionResponse(action, body));
+    }
 
     switch (action) {
       case "status":
